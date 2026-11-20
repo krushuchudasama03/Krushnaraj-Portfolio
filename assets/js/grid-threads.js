@@ -1,9 +1,9 @@
 /**
- * Krushnarajsinh Chudasama Portfolio — Elastic Rebound Thread Grid
+ * Krushnarajsinh Chudasama Portfolio — Midnight v2 Celestial & Elastic Thread Engine
  * 
- * Simulates a woven square grid of elastic threads on a pristine light theme.
- * Nodes at grid intersections deform elastically with cursor proximity and
- * return to their home positions using damped harmonic spring physics with a smooth rebound.
+ * Combines Midnight v2's starry nocturnal celestial backdrop with Krushnaraj's
+ * signature tactile elastic rebound thread grid. Nodes deform under cursor proximity
+ * and return smoothly to their home lattice positions via damped harmonic spring physics.
  */
 (function () {
   'use strict';
@@ -21,25 +21,26 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var animationId = null;
 
-  // Grid node definitions
+  // Grid lattice nodes
   var nodes = [];
   var cols = 0;
   var rows = 0;
-  var spacing = 48; // Base grid cell size in pixels
+  var spacing = 52; // Grid cell spacing in px
 
-  // Mouse / Touch interaction state
+  // Celestial Stars
+  var stars = [];
+  var starCount = 65;
+
+  // Mouse interaction state
   var mouse = {
     x: -2000,
     y: -2000,
-    targetX: -2000,
-    targetY: -2000,
-    radius: 185,
-    maxForce: 28,
-    active: false,
-    lastMove: 0
+    radius: 170,
+    maxForce: 26,
+    active: false
   };
 
-  // Node Constructor
+  // Node Object Constructor
   function Node(x, y, col, row) {
     this.baseX = x;
     this.baseY = y;
@@ -49,230 +50,230 @@
     this.vy = 0;
     this.col = col;
     this.row = row;
-    this.damping = 0.88; // Damped harmonic return
-    this.tension = 0.045; // Spring pull tension
+    this.damping = 0.88;
+    this.tension = 0.045;
   }
 
   Node.prototype.update = function (time) {
     if (prefersReducedMotion) return;
 
-    // Organic micro-breathing ambient motion (subtle tactile feel)
-    var ambientX = Math.cos(time * 0.0012 + this.row * 0.16) * 0.4;
-    var ambientY = Math.sin(time * 0.0014 + this.col * 0.16) * 0.4;
+    // Organic micro-breathing motion
+    var ambientX = Math.cos(time * 0.001 + this.row * 0.15) * 0.35;
+    var ambientY = Math.sin(time * 0.0012 + this.col * 0.15) * 0.35;
 
-    // Mouse interactive displacement
+    // Interactive cursor displacement
     if (mouse.active) {
       var dx = mouse.x - this.x;
       var dy = mouse.y - this.y;
       var dist = Math.hypot(dx, dy);
 
       if (dist < mouse.radius && dist > 0) {
-        var force = 1 - dist / mouse.radius;
+        var force = (1 - dist / mouse.radius);
         var angle = Math.atan2(dy, dx);
         var push = force * mouse.maxForce;
 
-        // Displace along the vector with smooth elastic curve
-        this.vx += Math.cos(angle) * push * 0.19;
-        this.vy += Math.sin(angle) * push * 0.19;
+        this.vx += Math.cos(angle) * push * 0.18;
+        this.vy += Math.sin(angle) * push * 0.18;
       }
     }
 
-    // Damped harmonic spring pulling back to resting grid anchor
-    var homeDx = (this.baseX + ambientX) - this.x;
-    var homeDy = (this.baseY + ambientY) - this.y;
+    // Damped harmonic oscillator return
+    var springX = (this.baseX + ambientX - this.x) * this.tension;
+    var springY = (this.baseY + ambientY - this.y) * this.tension;
 
-    this.vx += homeDx * this.tension;
-    this.vy += homeDy * this.tension;
-
-    this.vx *= this.damping;
-    this.vy *= this.damping;
+    this.vx = (this.vx + springX) * this.damping;
+    this.vy = (this.vy + springY) * this.damping;
 
     this.x += this.vx;
     this.y += this.vy;
   };
 
+  // Celestial Star Constructor
+  function Star(w, h) {
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.size = Math.random() * 1.5 + 0.5;
+    this.baseAlpha = Math.random() * 0.5 + 0.2;
+    this.twinkleSpeed = Math.random() * 0.003 + 0.001;
+    this.twinkleOffset = Math.random() * Math.PI * 2;
+  }
+
+  function getBrandColor() {
+    var computed = getComputedStyle(document.documentElement);
+    var brand = computed.getPropertyValue('--brand').trim() || '#d9b77e';
+    return brand;
+  }
+
+  function getIsLight() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
+  }
+
   function initGrid() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    nodes = [];
+    cols = Math.ceil(width / spacing) + 1;
+    rows = Math.ceil(height / spacing) + 1;
+
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var x = c * spacing;
+        var y = r * spacing;
+        nodes.push(new Node(x, y, c, r));
+      }
+    }
+
+    stars = [];
+    for (var s = 0; s < starCount; s++) {
+      stars.push(new Star(width, height));
+    }
+  }
+
+  function resize() {
+    var rect = canvas.getBoundingClientRect();
+    width = rect.width || window.innerWidth;
+    height = rect.height || window.innerHeight;
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.scale(dpr, dpr);
-
-    var isMobile = width < 768;
-    spacing = isMobile ? 54 : 46;
-    mouse.radius = isMobile ? 140 : 190;
-    mouse.maxForce = isMobile ? 20 : 30;
-
-    cols = Math.ceil(width / spacing) + 2;
-    rows = Math.ceil(height / spacing) + 2;
-
-    nodes = [];
-    var offsetX = (width - (cols - 1) * spacing) / 2;
-    var offsetY = (height - (rows - 1) * spacing) / 2;
-
-    for (var r = 0; r < rows; r++) {
-      nodes[r] = [];
-      for (var c = 0; c < cols; c++) {
-        var x = offsetX + c * spacing;
-        var y = offsetY + r * spacing;
-        nodes[r][c] = new Node(x, y, c, r);
-      }
-    }
+    initGrid();
   }
 
-  function drawGrid(time) {
+  window.addEventListener('resize', debounce(resize, 150));
+
+  function debounce(func, wait) {
+    var timeout;
+    return function () {
+      clearTimeout(timeout);
+      timeout = setTimeout(func, wait);
+    };
+  }
+
+  function render(time) {
     ctx.clearRect(0, 0, width, height);
 
-    // Refined Light Theme Color Palette
-    var baseThreadColor = 'rgba(15, 23, 42, 0.055)';
-    var activeThreadColor = 'rgba(37, 99, 235, ';
-    var baseDotColor = 'rgba(15, 23, 42, 0.12)';
-    var activeDotColor = 'rgba(37, 99, 235, 0.72)';
+    var isLight = getIsLight();
+    var brandColor = getBrandColor();
 
-    // 1. Horizontal Threads
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols - 1; c++) {
-        var n1 = nodes[r][c];
-        var n2 = nodes[r][c + 1];
+    // 1. Draw Celestial Twinkling Stars (Midnight nocturnal style)
+    if (!isLight) {
+      for (var s = 0; s < stars.length; s++) {
+        var star = stars[s];
+        var alpha = star.baseAlpha + Math.sin(time * star.twinkleSpeed + star.twinkleOffset) * 0.25;
+        alpha = Math.max(0.05, Math.min(0.8, alpha));
 
-        var midX = (n1.x + n2.x) * 0.5;
-        var midY = (n1.y + n2.y) * 0.5;
-        var dist = mouse.active ? Math.hypot(mouse.x - midX, mouse.y - midY) : 9999;
-
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
         ctx.beginPath();
-        ctx.moveTo(n1.x, n1.y);
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
 
-        var cpX = (n1.x + n2.x) * 0.5;
-        var cpY = (n1.y + n2.y) * 0.5;
-        ctx.quadraticCurveTo(cpX, cpY, n2.x, n2.y);
-
-        if (dist < mouse.radius) {
-          var glow = 1 - dist / mouse.radius;
-          ctx.strokeStyle = activeThreadColor + (0.08 + glow * 0.42) + ')';
-          ctx.lineWidth = 1 + glow * 1.3;
-        } else {
-          ctx.strokeStyle = baseThreadColor;
-          ctx.lineWidth = 0.85;
+        // 4-point sparkle for few brighter stars
+        if (s % 9 === 0) {
+          ctx.strokeStyle = brandColor;
+          ctx.globalAlpha = alpha * 0.4;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(star.x - 3, star.y);
+          ctx.lineTo(star.x + 3, star.y);
+          ctx.moveTo(star.x, star.y - 3);
+          ctx.lineTo(star.x, star.y + 3);
+          ctx.stroke();
+          ctx.globalAlpha = 1.0;
         }
-        ctx.stroke();
       }
     }
 
-    // 2. Vertical Threads
+    // 2. Update Grid Lattice Nodes
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].update(time);
+    }
+
+    // 3. Draw Grid Lines with Elastic Curvature
+    var threadAlpha = isLight ? 0.05 : 0.04;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, ' + threadAlpha + ')' : 'rgba(255, 255, 255, ' + threadAlpha + ')';
+
+    // Horizontal threads
+    for (var r = 0; r < rows; r++) {
+      ctx.beginPath();
+      var firstNode = nodes[r * cols];
+      if (!firstNode) continue;
+      ctx.moveTo(firstNode.x, firstNode.y);
+
+      for (var c = 1; c < cols; c++) {
+        var curr = nodes[r * cols + c];
+        var prev = nodes[r * cols + c - 1];
+        var midX = (prev.x + curr.x) / 2;
+        var midY = (prev.y + curr.y) / 2;
+        ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+      }
+      ctx.stroke();
+    }
+
+    // Vertical threads
     for (var c = 0; c < cols; c++) {
-      for (var r = 0; r < rows - 1; r++) {
-        var n1 = nodes[r][c];
-        var n2 = nodes[r + 1][c];
+      ctx.beginPath();
+      var firstVNode = nodes[c];
+      if (!firstVNode) continue;
+      ctx.moveTo(firstVNode.x, firstVNode.y);
 
-        var midX = (n1.x + n2.x) * 0.5;
-        var midY = (n1.y + n2.y) * 0.5;
-        var dist = mouse.active ? Math.hypot(mouse.x - midX, mouse.y - midY) : 9999;
-
-        ctx.beginPath();
-        ctx.moveTo(n1.x, n1.y);
-
-        var cpX = (n1.x + n2.x) * 0.5;
-        var cpY = (n1.y + n2.y) * 0.5;
-        ctx.quadraticCurveTo(cpX, cpY, n2.x, n2.y);
-
-        if (dist < mouse.radius) {
-          var glow = 1 - dist / mouse.radius;
-          ctx.strokeStyle = activeThreadColor + (0.08 + glow * 0.42) + ')';
-          ctx.lineWidth = 1 + glow * 1.3;
-        } else {
-          ctx.strokeStyle = baseThreadColor;
-          ctx.lineWidth = 0.85;
-        }
-        ctx.stroke();
+      for (var r = 1; r < rows; r++) {
+        var currV = nodes[r * cols + c];
+        var prevV = nodes[(r - 1) * cols + c];
+        var midVX = (prevV.x + currV.x) / 2;
+        var midVY = (prevV.y + currV.y) / 2;
+        ctx.quadraticCurveTo(prevV.x, prevV.y, midVX, midVY);
       }
+      ctx.stroke();
     }
 
-    // 3. Knots / Intersection Nodes
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        var n = nodes[r][c];
-        n.update(time);
-
-        var dist = mouse.active ? Math.hypot(mouse.x - n.x, mouse.y - n.y) : 9999;
-        var isNear = dist < mouse.radius;
-
-        ctx.beginPath();
-        if (isNear) {
-          var factor = 1 - dist / mouse.radius;
-          var radius = 1.6 + factor * 2.4;
-          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = activeDotColor;
-          ctx.fill();
-
-          // Soft ambient halo around cursor center
-          if (factor > 0.45) {
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, radius + 4, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(37, 99, 235, ' + (factor * 0.16) + ')';
-            ctx.fill();
-          }
-        } else {
-          ctx.arc(n.x, n.y, 1.1, 0, Math.PI * 2);
-          ctx.fillStyle = baseDotColor;
-          ctx.fill();
-        }
-      }
-    }
-  }
-
-  function animate(now) {
+    // 4. Highlight Nodes Near Mouse
     if (mouse.active) {
-      mouse.x += (mouse.targetX - mouse.x) * 0.18;
-      mouse.y += (mouse.targetY - mouse.y) * 0.18;
-
-      if (now - mouse.lastMove > 3500) {
-        mouse.active = false;
+      for (var n = 0; n < nodes.length; n++) {
+        var node = nodes[n];
+        var d = Math.hypot(mouse.x - node.x, mouse.y - node.y);
+        if (d < mouse.radius) {
+          var dotAlpha = (1 - d / mouse.radius) * (isLight ? 0.4 : 0.6);
+          ctx.fillStyle = brandColor;
+          ctx.globalAlpha = dotAlpha;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+      ctx.globalAlpha = 1.0;
     }
 
-    drawGrid(now);
-    animationId = requestAnimationFrame(animate);
+    animationId = requestAnimationFrame(render);
   }
 
-  function onMouseMove(e) {
-    mouse.targetX = e.clientX;
-    mouse.targetY = e.clientY;
+  // Pointer event listeners
+  window.addEventListener('mousemove', function (e) {
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
     mouse.active = true;
-    mouse.lastMove = performance.now();
-  }
+  });
 
-  function onTouchMove(e) {
-    if (e.touches.length > 0) {
-      mouse.targetX = e.touches[0].clientX;
-      mouse.targetY = e.touches[0].clientY;
-      mouse.active = true;
-      mouse.lastMove = performance.now();
-    }
-  }
-
-  function onMouseLeave() {
+  window.addEventListener('mouseleave', function () {
     mouse.active = false;
-  }
+  });
 
-  var resizeTimeout;
-  function onResize() {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(function () {
-      initGrid();
-    }, 150);
-  }
+  // Touch support for mobile devices
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 0) {
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = e.touches[0].clientX - rect.left;
+      mouse.y = e.touches[0].clientY - rect.top;
+      mouse.active = true;
+    }
+  }, { passive: true });
 
-  window.addEventListener('mousemove', onMouseMove, { passive: true });
-  window.addEventListener('mouseleave', onMouseLeave, { passive: true });
-  window.addEventListener('touchmove', onTouchMove, { passive: true });
-  window.addEventListener('touchend', onMouseLeave, { passive: true });
-  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('touchend', function () {
+    mouse.active = false;
+  });
 
-  initGrid();
-  animationId = requestAnimationFrame(animate);
+  // Initial trigger
+  resize();
+  animationId = requestAnimationFrame(render);
 })();

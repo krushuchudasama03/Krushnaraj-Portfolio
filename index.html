@@ -1,1015 +1,1275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-accent="champagne" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Krushnarajsinh Chudasama — AI Architect, Co-Founder &amp; Raa Chudasama Heritage</title>
-  <meta name="description" content="Official portfolio of Krushnarajsinh Chudasama. Co-Founder & Chief Developer of Younglancers, creator of Sentinel Shield AI, FocusForge, CivilAssist AI, robotics innovator, and proud heir of the historic Raa Chudasama lineage of Sorath.">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#f8f6f0"/>
   
-  <!-- Google Fonts: Inter, JetBrains Mono & Cinzel (Royal Display) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Krushnarajsinh Chudasama · AI Architect, Founder & Chudasama Heir</title>
+  <meta name="description" content="Portfolio of Krushnarajsinh Chudasama — Co-Founder & Chief Developer of Younglancers, AI Architect, builder of FocusForge, CivilAssist AI, and Sentinel Shield AI. Conferred the WSRO Judges' Choice Award, competitive debater, and proud heir to the historic Raa Chudasama legacy of Sorath."/>
   
-  <!-- Main Stylesheet (Refined Light Theme & Royal Heritage) -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- OpenGraph & Twitter Social Cards -->
+  <meta property="og:title" content="Krushnarajsinh Chudasama · AI Architect & Founder"/>
+  <meta property="og:description" content="Co-Founder & Chief Developer of Younglancers, AI Architect, builder of FocusForge, CivilAssist AI, and Sentinel Shield AI. WSRO Judges' Choice Award recipient."/>
+  <meta property="og:url" content="https://krushuchudasama03.github.io/"/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Krushnarajsinh Chudasama · AI Architect & Founder"/>
+  <meta name="twitter:description" content="The code is the source. The voice is the bridge. Explore shipped products, AI infrastructure, and the royal Raa Chudasama legacy."/>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+  
+  <!-- Typography: Google Fonts (Cinzel for Monumental Serif, Inter for Body, JetBrains Mono for Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  
+  <!-- Inline Fast Theme & Accent Hydration (Guarantees Light Mode by Default on Entry) -->
+  <script>
+    try {
+      var a = localStorage.getItem('krushnaraj-accent');
+      if (a) document.documentElement.dataset.accent = a;
+      // Default to Light Mode as soon as a person enters the website
+      var sessionVisited = sessionStorage.getItem('krushnaraj-visited');
+      var t;
+      if (!sessionVisited) {
+        t = 'light';
+        sessionStorage.setItem('krushnaraj-visited', 'true');
+        localStorage.setItem('krushnaraj-theme', 'light');
+      } else {
+        t = localStorage.getItem('krushnaraj-theme') || 'light';
+      }
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#f8f6f0' : '#080d1a');
+    } catch (e) {}
+  </script>
 </head>
-<body>
+<body class="min-h-screen">
 
-  <!-- Elastic Rebound Interactive Canvas (Physics Engine Preserved) -->
-  <canvas id="grid-canvas"></canvas>
+  <!-- ==========================================
+       CANVAS & CELESTIAL BACKGROUND ORNAMENTS
+       ========================================== -->
+  <div id="canvas-wrapper" aria-hidden="true">
+    <canvas id="grid-canvas"></canvas>
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+  </div>
 
-  <!-- Audio Element (The Anthem) -->
-  <audio id="main-audio" preload="metadata" src="assets/audio/anthem.mp3"></audio>
-
-  <!-- Sticky Glass Navigation Header -->
-  <header class="site-header">
-    <nav class="nav-bar">
-      <a href="#home" class="brand-link" aria-label="Krushnarajsinh Chudasama Homepage">
-        <div class="brand-monogram">KC</div>
-        <div class="brand-text">
-          <span class="brand-name">Krushnarajsinh</span>
-          <span class="brand-tag">AI Architect</span>
-        </div>
+  <!-- ==========================================
+       FLOATING GLASS NAVBAR (MIDNIGHT V2 SPEC)
+       ========================================== -->
+  <header class="header-wrapper">
+    <div class="header-bar">
+      <!-- Brand Seal / Logo -->
+      <a href="#top" class="header-logo" aria-label="Krushnarajsinh Chudasama, back to top">
+        <span>KRUSHNARAJ</span>
+        <span class="logo-badge">MIDNIGHT</span>
       </a>
 
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#younglancers" class="nav-link">Younglancers</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#portraits" class="nav-link">Moments</a></li>
-        <li><a href="#heritage" class="nav-link">Raa Legacy</a></li>
-        <li><a href="#father" class="nav-link">Father &amp; Service</a></li>
-        <li><a href="#speaking" class="nav-link">Honors</a></li>
-        <li><a href="#about" class="nav-link">Philosophy</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+      <!-- Desktop Navigation with Sliding nav-lit Indicator -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <div class="nav-lit" aria-hidden="true"></div>
+        <a href="#top" class="nav-link active">Architect</a>
+        <a href="#younglancers" class="nav-link">Younglancers</a>
+        <a href="#conveyor-section" class="nav-link">3D Conveyor</a>
+        <a href="#projects" class="nav-link">Shipped</a>
+        <a href="#syntra-hub" class="nav-link">Syntra 3D</a>
+        <a href="#anthem" class="nav-link">Anthem</a>
+        <a href="#heritage" class="nav-link">Heritage</a>
+        <a href="#moments" class="nav-link">Moments</a>
+        <a href="#speaking" class="nav-link">Honors</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
 
-      <div class="nav-actions">
-        <a href="#contact" class="btn-header">
-          <span>Let's Talk</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      <!-- Header Controls: Accent Selector, Theme Switch, Search, CTA -->
+      <div class="header-actions">
+        <!-- 4-Accent Palette Selector -->
+        <div class="accent-selector" role="radiogroup" aria-label="Accent Palette Switcher">
+          <button type="button" class="accent-btn active" data-color="champagne" aria-label="Champagne Accent" title="Champagne Gold (Default)"></button>
+          <button type="button" class="accent-btn" data-color="moonstone" aria-label="Moonstone Accent" title="Moonstone Icy Blue"></button>
+          <button type="button" class="accent-btn" data-color="amethyst" aria-label="Amethyst Accent" title="Amethyst Violet"></button>
+          <button type="button" class="accent-btn" data-color="aurora" aria-label="Aurora Accent" title="Aurora Emerald Glow"></button>
+        </div>
+
+        <!-- Command Palette Trigger (Cmd+K) -->
+        <button type="button" class="search-trigger" aria-label="Search portfolio and shortcuts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span style="font-size:12px;">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <!-- Theme Toggle Switch (Sun / Moon) -->
+        <button type="button" class="theme-switch" aria-label="Switch Theme">
+          <!-- Sun Icon (shown in Dark mode to switch to Light) -->
+          <svg class="lucide-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in Light mode to switch to Dark) -->
+          <svg class="lucide-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+          </svg>
+        </button>
+
+        <!-- Primary Action -->
+        <a href="#contact" class="btn-metal" style="text-decoration:none;">
+          <span class="btn-metal-inner">Let's Build</span>
         </a>
 
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Main Content Wrapper -->
-  <div class="app-container">
-    
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-      <div class="hero-grid">
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-nav" style="display:none;" class="mobile-nav-drawer">
+    <div style="display:flex; flex-direction:column; gap:16px; padding:24px;">
+      <a href="#top">Architect</a>
+      <a href="#younglancers">Younglancers</a>
+      <a href="#projects">Shipped Products</a>
+      <a href="#anthem">Royal Anthem</a>
+      <a href="#heritage">The Chudasama Legacy</a>
+      <a href="#father">Father Tribute</a>
+      <a href="#moments">Moments</a>
+      <a href="#speaking">Honors &amp; Awards</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ==========================================
+         HERO SECTION: MONUMENTAL EDITORIAL HEADLINE
+         ========================================== -->
+    <section id="top" class="hero-section">
+      <div class="container-x">
         <div class="hero-content">
-          <div class="hero-kicker-pill">
-            <span class="status-beacon"></span>
-            <span>Available for Select Collaborations · Active Projects</span>
+          <!-- Midnight Eyebrow Pill with 4-Point Sparkle -->
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true">
+              <path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path>
+            </svg>
+            AI ARCHITECT · FOUNDER · CHUDASAMA HEIR
           </div>
 
-          <h1 class="hero-title">
-            The code is the source.<br>
-            <span class="gradient-text">The voice is the bridge.</span>
+          <!-- Monumental Headline -->
+          <h1 class="display">
+            The code is the source.<br/>
+            <em class="glint">The voice is the bridge.</em>
           </h1>
 
-          <p class="hero-subtitle">
-            I am <strong>Krushnarajsinh Chudasama</strong> — Co-Founder &amp; Chief Developer of <strong>Younglancers</strong>, builder of <strong>Sentinel Shield AI</strong>, <strong>FocusForge</strong>, and <strong>CivilAssist AI</strong>, robotics innovator, and parliamentary debater. Based in Rajkot, Gujarat, crafting bespoke software architectures that combine mathematical precision with uncompromising aesthetics.
+          <!-- Refined Editorial Subtitle -->
+          <p class="lead" style="margin: 22px auto 0;">
+            Krushnarajsinh Chudasama — Co-Founder &amp; Chief Developer of <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" style="color:var(--brand); text-decoration:underline; text-underline-offset:3px;">Younglancers</a>, AI Architect, builder of FocusForge, CivilAssist AI, and Sentinel Shield AI. Conferred the WSRO Judges' Choice Award, competitive debater, and proud heir to the historic Raa Chudasama legacy of Sorath.
           </p>
 
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn-primary">
-              <span>Explore Shipped Work</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <!-- Action Buttons (Liquid Glass & Precision Metal Variants) -->
+          <div class="hero-actions">
+            <a href="#conveyor-section" class="btn-liquid">
+              <span class="liquid-glass" aria-hidden="true"></span>
+              <span class="liquid-refraction" aria-hidden="true"></span>
+              <span class="liquid-warp" aria-hidden="true"></span>
+              <span class="liquid-label">
+                Launch 3D Conveyor
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </span>
             </a>
-            <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Visit Younglancers</span>
-            </a>
-          </div>
-
-          <!-- Live Ecosystem Quick Bar -->
-          <div class="ecosystem-strip">
-            <span class="ecosystem-label">Live Deployments:</span>
-            <a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="ecosystem-pill" title="Launch FocusForge">
-              <span>⚡ FocusForge</span>
-            </a>
-            <a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" class="ecosystem-pill" title="Launch CivilAssist AI">
-              <span>🏗️ CivilAssist AI</span>
-            </a>
-            <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="ecosystem-pill" title="Visit Younglancers">
-              <span>🚀 Younglancers</span>
-            </a>
+            <button type="button" class="btn-metal js-play-btn">
+              <span class="btn-metal-inner">
+                <span class="play-icon-svg" style="display:flex; align-items:center; gap:6px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
+                  Listen to Anthem
+                </span>
+                <span class="pause-icon-svg" style="display:none; align-items:center; gap:6px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+                  Pause Anthem
+                </span>
+              </span>
+            </button>
+            <button type="button" class="btn-metal js-copy-email" title="Copy krushuchudasama03@gmail.com">
+              <span class="btn-metal-inner">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>Copy Email</span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <!-- Hero Anthem Sound Card -->
-        <div class="hero-anthem-card">
-          <div class="anthem-header">
-            <div class="anthem-badge">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-              <span>Featured Anthem Track</span>
+        <!-- ==========================================
+             HERO INTERACTIVE TERMINAL / COCKPIT CARD
+             ========================================== -->
+        <div class="hero-terminal-card tile spot" data-tilt="4" style="max-width: 1040px; margin: 56px auto 0;">
+          <div class="terminal-header">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div class="terminal-dots">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+              </div>
+              <div class="terminal-title">
+                <span class="status-dot"></span>
+                <span>KRUSHNARAJ · ARCHITECT RUNTIME &amp; LIVE DEMOS</span>
+              </div>
             </div>
-            <div class="soundwave-box">
-              <span class="sound-bar"></span>
-              <span class="sound-bar"></span>
-              <span class="sound-bar"></span>
-              <span class="sound-bar"></span>
-              <span class="sound-bar"></span>
+            <div class="terminal-tabs">
+              <button type="button" class="terminal-tab active" data-target="tab-systems">Systems Overview</button>
+              <button type="button" class="terminal-tab" data-target="tab-shift">Night Shift Activity</button>
+              <button type="button" class="terminal-tab" data-target="tab-specs">Engineering Specs</button>
             </div>
           </div>
 
-          <div class="anthem-quote">
-            "That is the name spoken when mind meets machine… An intricate grid where the synapses click… Logic and ambition on a collision course!"
-            <span>— The Official Anthem</span>
+          <!-- Tab 1: Systems Overview -->
+          <div id="tab-systems" class="terminal-panel terminal-body">
+            <div class="terminal-metric-box">
+              <div class="metric-label">Active Shipped Systems</div>
+              <div class="metric-val">5 Platforms</div>
+              <div class="metric-sub">FocusForge, CivilAssist AI, Sentinel Shield, Younglancers, JARVIS</div>
+            </div>
+            <div class="terminal-metric-box">
+              <div class="metric-label">Competitive Standing</div>
+              <div class="metric-val">WSRO Winner</div>
+              <div class="metric-sub">Judges' Choice Award · World STEM &amp; Robotics Olympiad</div>
+            </div>
+            <div class="terminal-metric-box">
+              <div class="metric-label">Royal Dynasty Heritage</div>
+              <div class="metric-val">Kingdom of Sorath</div>
+              <div class="metric-sub">Direct Chudasama Lineage (875–1472 CE · Ra Navghan)</div>
+            </div>
           </div>
 
-          <div class="anthem-controls">
-            <button class="btn-play-anthem js-play-btn" aria-label="Play Anthem">
-              <span class="play-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
-              </span>
-            </button>
-
-            <div class="anthem-scrubber-wrap">
-              <div class="anthem-track-title">Krushnarajsinh Chudasama — The Anthem</div>
-              <div class="progress-bar-container js-audio-progress">
-                <div class="progress-fill js-audio-progress-fill"></div>
-              </div>
-              <div class="anthem-timestamps">
-                <span class="js-audio-time">0:00</span>
-                <span class="js-audio-duration">3:00</span>
-              </div>
+          <!-- Tab 2: Night Shift Activity -->
+          <div id="tab-shift" class="terminal-panel terminal-body" style="display:none;">
+            <div style="grid-column: 1 / -1; font-family: var(--font-mono); font-size: 13px; line-height: 1.8; color: var(--ink-2);">
+              <div><span style="color:var(--brand);">23:00</span> [INIT] Midnight architecture compiler started. Zero telemetry leaks detected.</div>
+              <div><span style="color:var(--brand);">01:30</span> [AI ENGINE] FocusForge state sync verified on Vercel edge runtime.</div>
+              <div><span style="color:var(--brand);">03:45</span> [CIVILASSIST] Structural stress calculation nodes online at 99.98% accuracy.</div>
+              <div><span style="color:var(--brand);">05:15</span> [SENTINEL] Zero-knowledge client cryptography verified across test suites.</div>
+              <div><span style="color:#10b981;">07:00</span> [READY] All deliverables validated. Brief prepared for production.</div>
             </div>
+          </div>
+
+          <!-- Tab 3: Engineering Specs -->
+          <div id="tab-specs" class="terminal-panel terminal-body" style="display:none;">
+            <div class="terminal-metric-box">
+              <div class="metric-label">Primary Stack</div>
+              <div class="metric-val" style="font-size:18px;">Next.js, Python, TypeScript</div>
+              <div class="metric-sub">FastAPI, WebCrypto, OpenGL, TailwindCSS</div>
+            </div>
+            <div class="terminal-metric-box">
+              <div class="metric-label">Architecture Philosophy</div>
+              <div class="metric-val" style="font-size:18px;">Client-Side First</div>
+              <div class="metric-sub">Deterministic compute, offline-first resiliency</div>
+            </div>
+            <div class="terminal-metric-box">
+              <div class="metric-label">Global Deployment</div>
+              <div class="metric-val" style="font-size:18px;">Vercel &amp; GitHub Edge</div>
+              <div class="metric-sub">Zero server dependencies, instantaneous cold starts</div>
+            </div>
+          </div>
+
+          <!-- Quick Interactive Jump Bar -->
+          <div style="padding: 12px 24px 20px; border-top: 1px solid var(--line); background: rgba(0,0,0,0.1);">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-bottom: 8px; text-transform:uppercase; letter-spacing:0.08em;">Quick Launch Shipped Apps</div>
+            <div class="quick-launch-grid">
+              <a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-launch-pill">
+                <span>FocusForge</span>
+                <span style="color:var(--brand);">↗</span>
+              </a>
+              <a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" class="quick-launch-pill">
+                <span>CivilAssist AI</span>
+                <span style="color:var(--brand);">↗</span>
+              </a>
+              <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="quick-launch-pill">
+                <span>Younglancers</span>
+                <span style="color:var(--brand);">↗</span>
+              </a>
+              <a href="demos/sentinel-shield.html" class="quick-launch-pill js-open-demo" data-demo-title="Sentinel Shield AI — Cyber Defense Suite">
+                <span>Sentinel Shield</span>
+                <span style="color:#10b981;">▶</span>
+              </a>
+              <a href="demos/jarvis-viewer.html" class="quick-launch-pill js-open-demo" data-demo-title="JARVIS v7/v8 — 3D Gesture & Voice Architecture">
+                <span>JARVIS v8</span>
+                <span style="color:#10b981;">▶</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FEATURED: YOUNGLANCERS BENTO SECTION
+         ========================================== -->
+    <section id="younglancers" class="section">
+      <div class="container-x">
+        <div class="tile spot younglancers-hero-card">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            YOUTH CREATOR COLLECTIVE
+          </div>
+          <h2 class="h2">Younglancers</h2>
+          <p class="lead" style="margin-top: 14px; max-width: 740px;">
+            Co-Founded and engineered by Krushnarajsinh Chudasama. Younglancers is a high-caliber youth collective built on a singular ethos: <em>Young creators. Real deliverables. Zero fluff.</em> We bridge student prodigies with production client projects in engineering, AI, design, and media.
+          </p>
+
+          <div class="stats-ribbon">
+            <div class="stat-item">
+              <h4>Co-Founder</h4>
+              <p>Executive &amp; Tech Lead</p>
+            </div>
+            <div class="stat-item">
+              <h4>50+ Members</h4>
+              <p>Selected Creators &amp; Coders</p>
+            </div>
+            <div class="stat-item">
+              <h4>100% Real</h4>
+              <p>Shipped Production Code</p>
+            </div>
+            <div class="stat-item">
+              <h4>Global Impact</h4>
+              <p>Live on GitHub Pages</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 32px; display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="btn btn-midnight">
+              <span>Visit Younglancers Platform</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" x2="21" y1="14" y2="3"></line>
+              </svg>
+            </a>
+            <a href="https://github.com/krushuchudasama03/Younglancers" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>View Organization Repos</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Stats Ribbon (With WSRO Judges Choice Honor) -->
-    <div class="stats-ribbon" id="stats-bar">
-      <div class="stat-item">
-        <div class="stat-num-row" style="margin-bottom: 6px;">
-          <span class="stat-badge-honor">🏅 Judges' Choice</span>
-        </div>
-        <div class="stat-label">WSRO Robotics Olympiad</div>
-        <div class="stat-sub">Special Jury Honor for Innovation</div>
-      </div>
+    <!-- ==========================================
+         PROJECTS 3D HERO — CURVED SCREENSHOT BAND
+         ========================================== -->
+    <section id="project-hero" class="section project-hero-section">
+      <div class="container-x">
+        <div class="project-hero" data-project-hero data-tilt="3">
+          <div class="project-hero-band" data-project-band aria-hidden="true"
+               data-images='[
+                 "assets/img/projects/focusforge.png",
+                 "assets/img/projects/sentinel-shield.png",
+                 "assets/img/projects/civilassist.png",
+                 "assets/img/projects/jarvis-viewer.png",
+                 "assets/img/projects/younglancers.png",
+                 "assets/img/projects/cyber-shield-deck.png"
+               ]'></div>
+          <div class="project-hero-scrim" aria-hidden="true"></div>
 
-      <div class="stat-item">
-        <div class="stat-num-row">
-          <span class="stat-count" data-target="100">0</span>
-          <span class="stat-suffix">%</span>
-        </div>
-        <div class="stat-label">Client-Side Privacy</div>
-        <div class="stat-sub">Zero-tracking security design</div>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-num-row">
-          <span class="stat-count" data-target="6">0</span>
-          <span class="stat-suffix">+</span>
-        </div>
-        <div class="stat-label">Shipped Platforms</div>
-        <div class="stat-sub">Active live web apps &amp; systems</div>
-      </div>
-
-      <div class="stat-item">
-        <div class="stat-num-row">
-          <span class="stat-count" data-target="15">0</span>
-          <span class="stat-suffix">yo</span>
-        </div>
-        <div class="stat-label">Young Visionary</div>
-        <div class="stat-sub">Leading teams &amp; engineering</div>
-      </div>
-    </div>
-
-    <!-- Spotlight: Younglancers Co-Founder Section -->
-    <section class="section" id="younglancers">
-      <div class="spotlight-card interactive-tilt">
-        <div class="spotlight-grid">
-          <div class="spotlight-content">
-            <div class="spotlight-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
-              <span>Co-Founder &amp; Chief Website Developer</span>
+          <div class="project-hero-inner">
+            <div class="eyebrow-star">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+              LIVE PROJECT SCREENSHOTS · 3D SHOWCASE
             </div>
-            
-            <h2 class="spotlight-title">Younglancers</h2>
-            <p class="spotlight-text">
-              Co-founded as a collective of high-caliber young creators. I serve as Chief Website Developer, designing and deploying clean web architectures, interactive canvas physics, and bespoke presentation systems. We pride ourselves on shipping real, functional products over generic templates.
+            <h2 class="project-hero-title display">
+              Every system,<br/>
+              <em class="glint">brought into focus.</em>
+            </h2>
+            <p class="lead project-hero-lead">
+              Six shipped systems, captured exactly as they run in production. Screenshots curve in from one edge, flatten through the centre, then fade away round the other.
             </p>
-
-            <div class="spotlight-tags">
-              <span class="spotlight-tag">Platform Co-Founder</span>
-              <span class="spotlight-tag">Chief Developer</span>
-              <span class="spotlight-tag">Live GitHub Pages</span>
-              <span class="spotlight-tag">Interactive Physics Engine</span>
-              <span class="spotlight-tag">Presentation Systems</span>
-            </div>
-
-            <div class="hero-cta-group" style="margin-bottom: 0;">
-              <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>Visit Live Platform</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <div class="hero-actions project-hero-actions">
+              <a href="#projects" class="btn-liquid">
+                <span class="liquid-glass" aria-hidden="true"></span>
+                <span class="liquid-refraction" aria-hidden="true"></span>
+                <span class="liquid-warp" aria-hidden="true"></span>
+                <span class="liquid-label">Browse All Systems</span>
+              </a>
+              <a href="demos/sentinel-shield.html" class="btn btn-ghost js-open-demo" data-demo-title="Sentinel Shield AI — Interactive Cyber Defense">
+                <span>Open Sentinel Shield</span>
               </a>
             </div>
           </div>
 
-          <div class="spotlight-preview-box">
-            <div class="preview-bar">
-              <span class="circle-dot red"></span>
-              <span class="circle-dot yellow"></span>
-              <span class="circle-dot green"></span>
-              <span class="preview-url">https://krushuchudasama03.github.io/Younglancers/</span>
-            </div>
-            <div class="preview-content">
-              <h4>Young creators. Real deliverables.</h4>
-              <p>Tailored web development, pitch decks, and digital products engineered from first principles.</p>
-              <div style="margin-top: 14px; font-size: 0.85rem; font-family: var(--font-mono); color: var(--primary);">
-                ● Production Live · Hosted on GitHub
-              </div>
-            </div>
+          <div class="project-hero-caption" aria-hidden="true">
+            FOCUSFORGE · SENTINEL SHIELD · CIVILASSIST AI · JARVIS · YOUNGLANCERS · CYBER SHIELD
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Portfolio Section -->
-    <section class="section" id="projects">
-      <div class="section-head">
-        <span class="section-tag">Engineering Showcase</span>
-        <h2 class="section-title">Shipped Products &amp; Platforms</h2>
-        <p class="section-desc">
-          Every project listed here is an authentic build with live web applications and complete source architecture directly accessible.
-        </p>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">All Deliverables (5+)</button>
-        <button class="filter-btn" data-filter="apps">Web &amp; AI Apps</button>
-        <button class="filter-btn" data-filter="security">Cyber Safety &amp; AI</button>
-        <button class="filter-btn" data-filter="systems">Advanced Systems</button>
-        <button class="filter-btn" data-filter="decks">Executive Decks</button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="projects-grid">
-        
-        <!-- Project 1: Sentinel Shield AI -->
-        <article class="project-card interactive-tilt" data-category="security apps">
-          <div class="project-card-top">
-            <span class="project-badge cyber">Flagship Security</span>
-            <div class="project-icon-box">🛡️</div>
+    <!-- ==========================================
+         SUSHI CONVEYOR BELT: 3D PROJECT KAITEN SHOWCASE
+         Inspired by 21st.dev @dhxwhy/components/sushi-conveyor-menu
+         ========================================== -->
+    <section id="conveyor-section" class="section sushi-conveyor-section">
+      <div class="container-x">
+        <div class="section-head text-center" style="text-align: center; max-width: 820px; margin: 0 auto;">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            KAITEN 3D CONVEYOR SHOWCASE · REAL SCREENSHOTS
           </div>
-
-          <h3 class="project-title">Sentinel Shield AI</h3>
-          <p class="project-desc">
-            A complete cyber-safety workspace featuring live phishing-pattern analysis with risk verdict scoring, local zero-storage password strength analysis, Ask Sentinel AI guidance, and an integrated Chrome extension hub.
+          <h2 class="h2">The Project Conveyor Belt</h2>
+          <p class="lead" style="margin-top: 14px;">
+            A continuous stadium-shaped 3D conveyor loop of shipped systems. Hover over any platter to gently pause the belt, drag or swipe to scrub with simulated inertia physics, and click any platter to inspect and launch its live project destination URL.
           </p>
-
-          <ul class="project-features-list">
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Instant URL phishing &amp; typosquatting evaluation</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>100% on-device password entropy analysis</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Ask Sentinel intelligent query assistant</span>
-            </li>
-          </ul>
-
-          <div class="project-tags">
-            <span class="tag-pill">Cyber Security</span>
-            <span class="tag-pill">AI Assistant</span>
-            <span class="tag-pill">Chrome Extension</span>
-            <span class="tag-pill">Zero Data Tracking</span>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn-card-primary js-open-demo" data-url="demos/sentinel-shield.html" data-title="Sentinel Shield AI — Cyber Safety Platform">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Launch Live Demo</span>
-            </button>
-            <a href="demos/sentinel-shield.html" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" title="Open in new window">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 2: FocusForge (New Live Web Application) -->
-        <article class="project-card interactive-tilt" data-category="apps systems">
-          <div class="project-card-top">
-            <span class="project-badge flagship">Live Productivity Suite</span>
-            <div class="project-icon-box">⚡</div>
-          </div>
-
-          <h3 class="project-title">FocusForge</h3>
-          <p class="project-desc">
-            An intelligent, minimalist deep-work workspace built to eliminate cognitive clutter, streamline flow sessions, and maintain state with pristine UX responsiveness.
-          </p>
-
-          <ul class="project-features-list">
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Deep-focus flow state timer and distraction limiter</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Adaptive pacing and session momentum tracking</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>100% production live deployed on Vercel Cloud</span>
-            </li>
-          </ul>
-
-          <div class="project-tags">
-            <span class="tag-pill">Productivity Workspace</span>
-            <span class="tag-pill">Vercel Live</span>
-            <span class="tag-pill">Flow Engine</span>
-            <span class="tag-pill">Minimal UI</span>
-          </div>
-
-          <div class="project-actions">
-            <a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Launch FocusForge</span>
-            </a>
-            <button class="btn-card-secondary js-open-demo" data-url="https://focusforge-lake.vercel.app/" data-title="FocusForge — Live Web Application" title="Interactive In-App Preview">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Project 3: CivilAssist AI (New Live Web Application) -->
-        <article class="project-card interactive-tilt" data-category="apps systems security">
-          <div class="project-card-top">
-            <span class="project-badge cyber">AI Infrastructure Suite</span>
-            <div class="project-icon-box">🏗️</div>
-          </div>
-
-          <h3 class="project-title">CivilAssist AI</h3>
-          <p class="project-desc">
-            An intelligent enterprise analytics command center and dashboard designed for civil engineering projects, compliance tracking, structural documentation, and operational monitoring.
-          </p>
-
-          <ul class="project-features-list">
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Operational command dashboard &amp; multi-metric analytics</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Automated civil engineering compliance workflows</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Full cloud dashboard deployed on Vercel</span>
-            </li>
-          </ul>
-
-          <div class="project-tags">
-            <span class="tag-pill">Civil Engineering AI</span>
-            <span class="tag-pill">Interactive Dashboard</span>
-            <span class="tag-pill">Operations Suite</span>
-            <span class="tag-pill">Vercel Live</span>
-          </div>
-
-          <div class="project-actions">
-            <a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Launch Dashboard</span>
-            </a>
-            <button class="btn-card-secondary js-open-demo" data-url="https://civilassist-ai.vercel.app/#/dashboard" data-title="CivilAssist AI — Operational Dashboard" title="Interactive In-App Preview">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Project 4: JARVIS v7 & v8 -->
-        <article class="project-card interactive-tilt" data-category="systems">
-          <div class="project-card-top">
-            <span class="project-badge flagship">Scientific Visualization</span>
-            <div class="project-icon-box">🖥️</div>
-          </div>
-
-          <h3 class="project-title">JARVIS v7 / v8 AI System</h3>
-          <p class="project-desc">
-            Touchless, hand-gesture-driven scientific visualization environment built with real OpenGL 3D rendering, MediaPipe computer vision, holographic HUD interfaces, exploded anatomical/molecular views, and a virtual chemistry lab.
-          </p>
-
-          <ul class="project-features-list">
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>OpenGL 3D core &amp; real-time transparent glass shading</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>MediaPipe gesture control &amp; dwell-selection</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Dual version switcher: JARVIS v7 and v8</span>
-            </li>
-          </ul>
-
-          <div class="project-tags">
-            <span class="tag-pill">Python</span>
-            <span class="tag-pill">OpenGL</span>
-            <span class="tag-pill">MediaPipe</span>
-            <span class="tag-pill">Computer Vision</span>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn-card-primary js-open-demo" data-url="demos/jarvis-viewer.html" data-title="JARVIS v7 / v8 — Interactive Source & Architecture Viewer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span>Inspect Source &amp; Architecture</span>
-            </button>
-            <a href="demos/jarvis-viewer.html" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" title="Open in new window">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 5: Cyber Shield Master Deck -->
-        <article class="project-card interactive-tilt" data-category="decks">
-          <div class="project-card-top">
-            <span class="project-badge">Executive Deck</span>
-            <div class="project-icon-box">📊</div>
-          </div>
-
-          <h3 class="project-title">Cyber Shield Architecture Deck</h3>
-          <p class="project-desc">
-            A 10-slide high-impact narrative deck designed for stakeholders and academic symposiums. Explains the cybersecurity problem, layered defenses, password cracking math, and Chrome extension integration.
-          </p>
-
-          <ul class="project-features-list">
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>10 interactive slides with keyboard &amp; touch navigation</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Structured logic flow and clear risk verdicts</span>
-            </li>
-            <li class="project-feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Investor-grade data visualization layouts</span>
-            </li>
-          </ul>
-
-          <div class="project-tags">
-            <span class="tag-pill">Presentation Design</span>
-            <span class="tag-pill">PowerPoint Systems</span>
-            <span class="tag-pill">Slide Deck</span>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn-card-primary js-open-demo" data-url="demos/cyber-shield-deck.html" data-title="Cyber Shield — Interactive Presentation Deck">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span>Play Interactive Deck</span>
-            </button>
-            <a href="demos/cyber-shield-deck.html" target="_blank" rel="noopener noreferrer" class="btn-card-secondary" title="Open in new window">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Personal Moments & Perspectives Gallery -->
-    <section class="section" id="portraits">
-      <div class="section-head">
-        <span class="section-tag">Life &amp; Moments</span>
-        <h2 class="section-title">The Journey Behind The Code</h2>
-        <p class="section-desc">
-          Moments of focus, perspective, and ambition — grounded in nature, driven along India's modern highways, and gazing toward limitless horizons.
-        </p>
-      </div>
-
-      <div class="moments-grid">
-        
-        <!-- Moment 1: Standing by Car on Bridge -->
-        <div class="moment-card js-open-lightbox" data-img="assets/img/krushnaraj-car.jpg" data-title="Driven by Ambition — Krushnarajsinh Chudasama" data-desc="Standing with resolve along modern cable-stayed infrastructure — embodying high velocity, forward momentum, and relentless execution.">
-          <div class="moment-img-wrap">
-            <img src="assets/img/krushnaraj-car.jpg" alt="Krushnarajsinh Chudasama standing by white SUV on cable-stayed bridge">
-            <span class="moment-badge">🚗 Driven by Ambition</span>
-            <div class="moment-expand-hint" title="View Full Size">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </div>
-          </div>
-          <div class="moment-content">
-            <h3 class="moment-title">Forward Momentum</h3>
-            <p class="moment-caption">
-              On the road with bold ideas. Blending the discipline of architectural software engineering with high velocity in real-world initiatives.
-            </p>
-            <div class="moment-location">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Cable-Stayed Bridge · Gujarat Infrastructure</span>
-            </div>
-          </div>
         </div>
 
-        <!-- Moment 2: Sitting on Summit Rock in Nature -->
-        <div class="moment-card js-open-lightbox" data-img="assets/img/krushnaraj-rock.jpg" data-title="Grounded in Strength — Krushnarajsinh Chudasama" data-desc="Perched upon the ancient summit stone overlooking the verdant expanses of Saurashtra — finding stillness, clarity, and deep perspective.">
-          <div class="moment-img-wrap">
-            <img src="assets/img/krushnaraj-rock.jpg" alt="Krushnarajsinh Chudasama sitting on mountain rock overlooking lush green valley">
-            <span class="moment-badge">🏔️ Grounded &amp; Calm</span>
-            <div class="moment-expand-hint" title="View Full Size">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </div>
+        <div id="sushi-conveyor" class="sushi-conveyor-wrapper" aria-label="3D Interactive Project Conveyor Belt. Drag to rotate or click a plate to inspect URL.">
+          <!-- 3D Stadium Track Floor with Metallic Guides & Accent Glow -->
+          <div class="conveyor-track-floor" aria-hidden="true">
+            <div class="conveyor-rail"></div>
           </div>
-          <div class="moment-content">
-            <h3 class="moment-title">Grounded in Clarity</h3>
-            <p class="moment-caption">
-              High atop the ridgelines overlooking Saurashtra's green valleys. Taking time to think deeply, disconnect from the noise, and recharge visionary clarity.
-            </p>
-            <div class="moment-location">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Girnar Hills &amp; Sorath Ridgelines · Gujarat</span>
-            </div>
-          </div>
+
+          <!-- Rotating Conveyor Plates (Rendered & managed by sushi-conveyor.js) -->
+          <div class="conveyor-plates" aria-live="polite"></div>
         </div>
 
-        <!-- Moment 3: Outstretched Arms Facing Ocean Dusk -->
-        <div class="moment-card js-open-lightbox" data-img="assets/img/krushnaraj-ocean.jpg" data-title="Limitless Horizon — Krushnarajsinh Chudasama" data-desc="Arms wide open embracing the sea breeze at dusk — contemplating boundless possibilities and the endless reach of human intellect.">
-          <div class="moment-img-wrap">
-            <img src="assets/img/krushnaraj-ocean.jpg" alt="Krushnarajsinh Chudasama facing twilight sea with outstretched arms">
-            <span class="moment-badge">🌊 Limitless Horizon</span>
-            <div class="moment-expand-hint" title="View Full Size">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </div>
-          </div>
-          <div class="moment-content">
-            <h3 class="moment-title">Boundless Vision</h3>
-            <p class="moment-caption">
-              Facing the endless tides of the Arabian Sea at dusk. A reminder that our potential expands as far as we dare to reach, innovate, and lead.
-            </p>
-            <div class="moment-location">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Coastal Saurashtra · Twilight Waters</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- The Chudasama Legacy (Raa) Section -->
-    <section class="section" id="heritage">
-      <div class="heritage-container">
-        <div class="heritage-grid">
-          
-          <!-- Left: Ornate Royal Emblem & Seal Card -->
-          <div class="heritage-emblem-card">
-            <div class="emblem-wrapper js-open-lightbox" data-img="assets/img/raa-chudasama-emblem.jpg" data-title="The Official Raa Chudasama Royal Emblem" data-desc="The historic royal crest of the Chudasama dynasty of Sorath: featuring sovereign galloping stallions, the proud Asiatic lion crest, crossed scimitars, sacred Om & Trishul, and the sovereign title 'રા''." title="Click to view emblem in high resolution">
-              <div class="emblem-halo"></div>
-              <img src="assets/img/raa-chudasama-emblem.jpg" alt="Raa Chudasama Royal Emblem and Seal" class="emblem-img">
-            </div>
-
-            <div class="emblem-badge-title">રા' (Raa)</div>
-            <div class="emblem-badge-sub">Royal Seal of Chudasama</div>
-
-            <button class="emblem-view-btn js-open-lightbox" data-img="assets/img/raa-chudasama-emblem.jpg" data-title="The Official Raa Chudasama Royal Emblem" data-desc="The historic royal crest of the Chudasama dynasty of Sorath: sovereign stallions, Asiatic lion, crossed scimitars, sacred Om & Trishul, and the title 'રા''.">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              <span>View Royal Seal</span>
-            </button>
-          </div>
-
-          <!-- Right: Royal Heritage Narrative with Animated Shimmer -->
-          <div class="heritage-content">
-            <div class="royal-kicker">
-              <span>👑 Sovereign Dynasty of Sorath · 875 CE – 1472 CE</span>
-            </div>
-
-            <h2 class="royal-shimmer-title">The Chudasama Legacy</h2>
-            <h3 class="royal-subheading">A Heritage Rooted in Sorath</h3>
-
-            <div class="heritage-text-body">
-              <p>
-                I am <strong>Krushnarajsinh Chudasama</strong>, belonging to the Chudasama lineage, a name deeply rooted in the history of Saurashtra, Gujarat. As a Darbar of the Chudasama clan, our ancestors have historically been revered by historians and chronicles by the sovereign title <strong>“Raa”</strong>.
-              </p>
-
-              <p>
-                The Chudasamas are historically associated with the ancient kingdom of Sorath, with <strong>Junagadh</strong> and <strong>Vanthali</strong> serving as important centres of their rule. The Chudasama dynasty is traditionally dated from around <strong>875 CE</strong> and ruled parts of Saurashtra for centuries, until the kingdom was annexed in 1472 CE.
-              </p>
-
-              <p>
-                The title <strong>“Raa” (રા')</strong> holds a special place in this history. It was borne by Chudasama rulers of Sorath, including <strong>Ra Navghan</strong>, <strong>Raa Khengar</strong>, and <strong>Ra Mandalika III</strong>.
-              </p>
-
-              <p>
-                Specifically, our lineage comes from <strong>Junagadh</strong>, and my hometown is <strong>Bhayavadar</strong>. Prior to establishing roots in Bhayavadar, several of our ancestors resided in the historic village named <strong>Mojira</strong>.
-              </p>
-
-              <p>
-                Our heritage carries the memory of a remarkable chapter in Gujarat's history — its rulers, forts, traditions, cultural identity, and enduring historical legacy.
-              </p>
-            </div>
-
-            <!-- Prominent Quote Callout -->
-            <div class="heritage-quote-box">
-              <blockquote>
-                "For me, Chudasama is more than a surname. It is a connection to history, heritage and the generations that came before us."
-              </blockquote>
-              <cite>— Raa Chudasama · A Legacy of Sorath</cite>
-            </div>
-
-            <!-- Heritage Milestone Highlights Grid -->
-            <div class="heritage-badges-grid">
-              <div class="heritage-badge-card">
-                <div class="heritage-badge-icon">🏛️</div>
-                <div>
-                  <div class="heritage-badge-name">Kingdom of Sorath (875–1472 CE)</div>
-                  <div class="heritage-badge-desc">Centuries of sovereign rule from historic capitals Junagadh and Vanthali.</div>
-                </div>
-              </div>
-
-              <div class="heritage-badge-card">
-                <div class="heritage-badge-icon">👑</div>
-                <div>
-                  <div class="heritage-badge-name">The Sovereign Title “Raa” (રા')</div>
-                  <div class="heritage-badge-desc">Revered monarchs including Ra Navghan, Raa Khengar, and Ra Mandalika III.</div>
-                </div>
-              </div>
-
-              <div class="heritage-badge-card">
-                <div class="heritage-badge-icon">📍</div>
-                <div>
-                  <div class="heritage-badge-name">Ancestral Roots &amp; Journey</div>
-                  <div class="heritage-badge-desc">Originating in Junagadh, progressing through Mojira to hometown Bhayavadar.</div>
-                </div>
-              </div>
-
-              <div class="heritage-badge-card">
-                <div class="heritage-badge-icon">⚔️</div>
-                <div>
-                  <div class="heritage-badge-name">Darbar Clan &amp; Rajput Heritage</div>
-                  <div class="heritage-badge-desc">Upholding chivalry, duty, cultural pride, and historical responsibility.</div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- The Father of Krushnarajsinh Chudasama Section -->
-    <section class="section" id="father">
-      <div class="section-head">
-        <span class="section-tag">Roots &amp; Community Service</span>
-        <h2 class="section-title">The Father of Krushnarajsinh Chudasama</h2>
-        <p class="section-desc">
-          A life anchored in public service, social responsibility, and community leadership — carrying forward the noble Rajput traditions of Sorath.
-        </p>
-      </div>
-
-      <div class="father-card">
-        <div class="father-grid">
-          
-          <!-- Left: Father Portrait in Traditional Yellow Paghdi -->
-          <div class="father-portrait-wrap js-open-lightbox" data-img="assets/img/father-indravijaysinh.jpg" data-title="Indravijaysinh Chudasama" data-desc="Indravijaysinh Chudasama wearing the traditional Gujarati Rajput paghdi (turban) — President of Rajput Samaj, Bhayavadar, and public leader in Rajkot, Gujarat.">
-            <img src="assets/img/father-indravijaysinh.jpg" alt="Indravijaysinh Chudasama wearing traditional yellow Rajput paghdi">
-            <span class="father-paghdi-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <span>Traditional Paghdi · Darbar Dignity</span>
-            </span>
-          </div>
-
-          <!-- Right: Leadership Bio & Community Impact -->
-          <div class="father-info">
-            <div class="father-kicker">
-              <span>Community Leadership &amp; Public Service</span>
-            </div>
-
-            <h2 class="father-title">Indravijaysinh Chudasama</h2>
-            <h3 class="father-subtitle">President, Rajput Samaj (Bhayavadar) · BJP Rajkot Leader</h3>
-
-            <div class="father-bio-text">
-              <p>
-                <strong>Indravijaysinh Chudasama</strong> is a socially active personality from Bhayavadar, Gujarat, widely known and respected for his dedicated involvement in community affairs and public life.
-              </p>
-
-              <p>
-                He is actively associated with the <strong>Bharatiya Janata Party (BJP), Rajkot</strong>, participating in key political and organizational activities aimed at regional progress, governance, and civic development.
-              </p>
-
-              <p>
-                He also serves as the <strong>President of Rajput Samaj, Bhayavadar</strong>, spearheading vital community organization, social welfare programs, youth engagement, and preserving cultural unity.
-              </p>
-
-              <p>
-                With his roots deeply embedded in the Chudasama family and the ancient heritage of Sorath, his identity reflects an unbreakable connection to community, tradition, and public responsibility.
-              </p>
-            </div>
-
-            <!-- Pillars of Service Grid -->
-            <div class="father-highlights-grid">
-              <div class="father-highlight-item">
-                <div class="father-highlight-icon">🚩</div>
-                <div>
-                  <div class="father-highlight-name">President, Rajput Samaj</div>
-                  <div class="father-highlight-desc">Leading social solidarity, cultural preservation, and welfare in Bhayavadar.</div>
-                </div>
-              </div>
-
-              <div class="father-highlight-item">
-                <div class="father-highlight-icon">🏛️</div>
-                <div>
-                  <div class="father-highlight-name">BJP Rajkot Association</div>
-                  <div class="father-highlight-desc">Active organizational leadership and public service in Gujarat politics.</div>
-                </div>
-              </div>
-
-              <div class="father-highlight-item">
-                <div class="father-highlight-icon">🤝</div>
-                <div>
-                  <div class="father-highlight-name">Social &amp; Civic Engagement</div>
-                  <div class="father-highlight-desc">A respected voice resolving community issues and fostering local development.</div>
-                </div>
-              </div>
-
-              <div class="father-highlight-item">
-                <div class="father-highlight-icon">👑</div>
-                <div>
-                  <div class="father-highlight-name">Chudasama Heritage Guardian</div>
-                  <div class="father-highlight-desc">Carrying forward the historic duty and integrity of the Sorath Darbar lineage.</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Guiding Creed Callout -->
-            <div class="father-motto-callout">
-              "A life connected to community, leadership and service."
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Public Speaking & Honors Section (With WSRO Judges Choice Award Correction) -->
-    <section class="section" id="speaking">
-      <div class="section-head">
-        <span class="section-tag">Oratory &amp; Honors</span>
-        <h2 class="section-title">Public Speaking &amp; Competitive Distinction</h2>
-        <p class="section-desc">
-          "From the MUN floor to the digital screen, the sharpest debater you have ever seen." Proven rhetoric, parliamentary debate, and engineering triumphs.
-        </p>
-      </div>
-
-      <div class="speaking-grid">
-        
-        <!-- Award 1: WSRO Judges' Choice Award -->
-        <div class="achievement-card">
-          <div class="achievement-icon">🏅</div>
-          <div class="achievement-content">
-            <h4>WSRO Judges' Choice Award</h4>
-            <div class="achievement-meta">World STEM &amp; Robotics Olympiad · National Recognition</div>
-            <p>
-              Conferred the prestigious Judges' Choice Award at the World STEM &amp; Robotics Olympiad (WSRO), commanding high praise from the expert jury panel for innovative robotics engineering, mechanical ingenuity, and an articulate technical defense.
-            </p>
-          </div>
-        </div>
-
-        <div class="achievement-card">
-          <div class="achievement-icon">🎙️</div>
-          <div class="achievement-content">
-            <h4>Sahodaya Inter-School Debate Champion</h4>
-            <div class="achievement-meta">Sahodaya School Complex · Top Standing</div>
-            <p>
-              Awarded top standing in high-stakes parliamentary and extempore debate rounds on contemporary technology governance, ethics, and socioeconomic development under stringent time limits.
-            </p>
-          </div>
-        </div>
-
-        <div class="achievement-card">
-          <div class="achievement-icon">🌐</div>
-          <div class="achievement-content">
-            <h4>Model United Nations (MUN) Outstanding Delegate</h4>
-            <div class="achievement-meta">Regional &amp; Inter-School Conferences</div>
-            <p>
-              Represented nation-state delegations in multilateral committee debates. Authored working papers, navigated crisis directives, and built voting blocs through persuasive negotiation and sharp rhetoric.
-            </p>
-          </div>
-        </div>
-
-        <div class="achievement-card">
-          <div class="achievement-icon">⚡</div>
-          <div class="achievement-content">
-            <h4>Public Speaking &amp; Anchoring Master</h4>
-            <div class="achievement-meta">Keynote Delivery &amp; Event Moderation</div>
-            <p>
-              Renowned for commanding stage presence, crisp English articulation, and rapid information synthesis that bridges complex computer science principles with engaging public delivery.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Philosophy Section -->
-    <section class="section" id="about">
-      <div class="about-box">
-        <div class="about-columns">
-          <div>
-            <span class="section-tag">Guiding Principles</span>
-            <h2 class="section-title" style="margin-top: 8px;">Engineering Without Compromise</h2>
-            <p style="margin-bottom: 20px;">
-              I believe in clean, direct solutions over shortcuts. Whether writing thousands of lines of Python and TypeScript or refining an investor narrative, the foundation must be structurally sound and uncompromisingly polished.
-            </p>
-            <p>
-              "Logic and ambition on a collision course" — every interface must deliver instantaneous utility, zero telemetry violations, and seamless tactile feedback.
-            </p>
-          </div>
-
-          <div class="philosophy-list">
-            <div class="philosophy-item">
-              <span class="phil-number">01</span>
-              <div class="phil-content">
-                <h5>Real Work, Real Demos</h5>
-                <p>No static mockups or fabricated screenshots. Every project can be opened, inspected, and verified directly in the browser.</p>
-              </div>
-            </div>
-
-            <div class="philosophy-item">
-              <span class="phil-number">02</span>
-              <div class="phil-content">
-                <h5>Structure Before Style</h5>
-                <p>Clarity in logic precedes visual flair. True elegance emerges naturally from thoughtful hierarchy, performance, and typography.</p>
-              </div>
-            </div>
-
-            <div class="philosophy-item">
-              <span class="phil-number">03</span>
-              <div class="phil-content">
-                <h5>Absolute Privacy by Default</h5>
-                <p>Tools like Sentinel Shield perform calculations on-device. Security tools must never compromise the confidentiality of the people they protect.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Collaboration Section -->
-    <section class="section" id="contact">
-      <div class="contact-grid">
-        <div class="contact-direct-card">
-          <div>
-            <span class="section-tag">Direct Line</span>
-            <h2 class="section-title" style="margin-top: 8px;">Let's Build Something Exceptional</h2>
-            <p>
-              Whether you want to collaborate with <strong>Younglancers</strong> on a bespoke web platform, discuss cyber-safety tools, or invite me for a speaking engagement, I respond promptly.
-            </p>
-
-            <div class="contact-email-badge">
-              <div>
-                <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.08em;">Official Email</div>
-                <div class="email-address">krushuchudasama03@gmail.com</div>
-              </div>
-              <button class="btn-copy-email js-copy-email" data-email="krushuchudasama03@gmail.com" aria-label="Copy Email">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copy</span>
-              </button>
-            </div>
-          </div>
-
-          <div style="margin-top: 32px;">
-            <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Location &amp; Operations</div>
-            <div style="font-size: 0.92rem; color: var(--text-secondary);">Rajkot &amp; Bhayavadar, Gujarat, India · Worldwide Remote Collaborations</div>
-          </div>
-        </div>
-
-        <!-- Contact Form -->
-        <div class="contact-form-card">
-          <form id="contact-form">
-            <div class="form-group">
-              <label for="form-name">Your Full Name</label>
-              <input type="text" id="form-name" class="form-input" placeholder="e.g. Alexander Vance" required>
-            </div>
-
-            <div class="form-group">
-              <label for="form-email">Your Email Address</label>
-              <input type="email" id="form-email" class="form-input" placeholder="e.g. alexander@example.com" required>
-            </div>
-
-            <div class="form-group">
-              <label for="form-subject">Subject / Project Scope</label>
-              <input type="text" id="form-subject" class="form-input" placeholder="e.g. Younglancers Web Development or Speaking Inquiry" required>
-            </div>
-
-            <div class="form-group">
-              <label for="form-message">Message Details</label>
-              <textarea id="form-message" rows="4" class="form-textarea" placeholder="Tell me about your goals, timelines, and deliverables…" required></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-              <span>Send Message Directly</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="app-container footer-content">
-      <div class="footer-credits">
-        <strong>Krushnarajsinh Chudasama</strong> · Co-Founder &amp; Chief Developer of <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Younglancers</a> · Heir of the <strong>Raa Chudasama</strong> Legacy of Sorath.
-      </div>
-      <ul class="footer-links">
-        <li><a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="footer-link">Younglancers</a></li>
-        <li><a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-link">FocusForge</a></li>
-        <li><a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" class="footer-link">CivilAssist AI</a></li>
-        <li><a href="https://github.com/krushuchudasama03" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
-        <li><a href="mailto:krushuchudasama03@gmail.com" class="footer-link">Email</a></li>
-      </ul>
-    </div>
-  </footer>
-
-  <!-- Floating Audio Player Bar -->
-  <aside class="floating-audio-bar" id="floating-player">
-    <button class="btn-float-play js-play-btn" aria-label="Toggle Anthem Playback">
-      <span class="play-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
-      </span>
-    </button>
-    <div class="float-track-info">
-      <span class="float-track-title">Krushnarajsinh Chudasama</span>
-      <span class="float-track-author">The Anthem</span>
-    </div>
-    <div class="float-progress-wrap">
-      <div class="progress-bar-container js-audio-progress">
-        <div class="progress-fill js-audio-progress-fill"></div>
-      </div>
-      <div class="anthem-timestamps">
-        <span class="js-audio-time">0:00</span>
-        <span class="js-audio-duration">3:00</span>
-      </div>
-    </div>
-    <button class="btn-float-minimize" id="player-toggle" aria-label="Minimize Player" aria-expanded="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-  </aside>
-
-  <!-- Live Demo Modal Previewer -->
-  <div class="modal-wrapper" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop"></div>
-    <div class="modal-window">
-      <div class="modal-header-bar">
-        <div class="modal-title-wrap">
-          <span class="status-beacon"></span>
-          <span class="modal-title" id="modal-title">Project Interactive Preview</span>
-        </div>
-        <div class="modal-actions-right">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-action" id="modal-external">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            <span>Open in New Tab</span>
-          </a>
-          <button class="btn-modal-close" id="modal-close" aria-label="Close Preview Modal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <!-- Conveyor Interactive Controls -->
+        <div class="conveyor-controls">
+          <button type="button" class="conveyor-ctrl-btn js-conveyor-prev" aria-label="Rotate conveyor backwards" title="Previous Project">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="conveyor-ctrl-btn js-conveyor-pause" aria-label="Toggle conveyor rotation" title="Pause / Resume Conveyor" aria-pressed="false">
+            <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+            <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
+          </button>
+          <button type="button" class="conveyor-ctrl-btn js-conveyor-next" aria-label="Rotate conveyor forwards" title="Next Project">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
       </div>
-      <iframe class="modal-frame" id="modal-iframe" title="Interactive Demo Frame" src="about:blank"></iframe>
+    </section>
+
+    <!-- ==========================================
+         SYNTRA 3D ISOMETRIC SYSTEMS HUB
+         Inspired by 21st.dev @clevision/components/syntra-hero
+         ========================================== -->
+    <section id="syntra-hub" class="section syntra-hero-section">
+      <div class="container-x">
+        <div class="syntra-hub-card spot" data-tilt="4">
+          <div class="syntra-header">
+            <div class="eyebrow-star">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+              ISOMETRIC 3D WORKFLOW PIPELINE · REAL-TIME TELEMETRY
+            </div>
+            <h2 class="h2">The Syntra Autonomous Core</h2>
+            <p class="lead" style="margin-top: 14px;">
+              Hover or click any stage to fan out the 5-layer autonomous engineering architecture — from multimodal client perception to global edge compute and shipped products.
+            </p>
+          </div>
+
+          <!-- Quick Stage Select Tabs -->
+          <div class="syntra-stage-tabs" role="tablist">
+            <button type="button" class="syntra-tab-btn active" data-stage="0" role="tab" aria-selected="true">01 · Perception &amp; Ingest</button>
+            <button type="button" class="syntra-tab-btn" data-stage="1" role="tab" aria-selected="false">02 · Heuristic AI Core</button>
+            <button type="button" class="syntra-tab-btn" data-stage="2" role="tab" aria-selected="false">03 · Zero-Knowledge Crypto</button>
+            <button type="button" class="syntra-tab-btn" data-stage="3" role="tab" aria-selected="false">04 · Global Edge Mesh</button>
+            <button type="button" class="syntra-tab-btn" data-stage="4" role="tab" aria-selected="false">05 · Shipped Platforms</button>
+          </div>
+
+          <!-- 3D Isometric HUD with 5 Fanning Workflow Stage Cards -->
+          <div id="syntra-hero-core" class="syntra-core-hud">
+            <!-- Stage 1 -->
+            <div class="syntra-stage-card active spot" data-stage="0">
+              <div class="syntra-step-badge">STAGE 01 // INGESTION</div>
+              <h4 class="syntra-stage-title">Multi-Modal Inputs</h4>
+              <p class="syntra-stage-desc">Real-time computer vision gesture streams (MediaPipe), vocal synthesis tokens, and zero-latency browser audio decoding.</p>
+              <div class="syntra-metric-meter">
+                <div class="syntra-meter-fill" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="syntra-stage-card spot" data-stage="1">
+              <div class="syntra-step-badge">STAGE 02 // NEURAL CORE</div>
+              <h4 class="syntra-stage-title">Heuristic AI Engine</h4>
+              <p class="syntra-stage-desc">Deterministic ML inference pipelines (FastAPI, PyTorch) combined with PyOpenGL 3D particle kinematics at 60 FPS.</p>
+              <div class="syntra-metric-meter">
+                <div class="syntra-meter-fill" style="width: 98%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="syntra-stage-card spot" data-stage="2">
+              <div class="syntra-step-badge">STAGE 03 // CRYPTO VAULT</div>
+              <h4 class="syntra-stage-title">Zero-Knowledge Defense</h4>
+              <p class="syntra-stage-desc">Client-side WebCrypto API PBKDF2 entropy calculation, local NLP phishing scanners, and absolute zero telemetry leaks.</p>
+              <div class="syntra-metric-meter">
+                <div class="syntra-meter-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="syntra-stage-card spot" data-stage="3">
+              <div class="syntra-step-badge">STAGE 04 // SERVERLESS EDGE</div>
+              <h4 class="syntra-stage-title">Global Resilient Mesh</h4>
+              <p class="syntra-stage-desc">Vercel Edge &amp; GitHub CDN deployments with sub-50ms worldwide latency, immutable assets, and instant cold-starts.</p>
+              <div class="syntra-metric-meter">
+                <div class="syntra-meter-fill" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="syntra-stage-card spot" data-stage="4">
+              <div class="syntra-step-badge">STAGE 05 // REAL PRODUCTS</div>
+              <h4 class="syntra-stage-title">Production Deliverables</h4>
+              <p class="syntra-stage-desc">FocusForge, CivilAssist AI, Sentinel Shield, and the Younglancers platform deployed in real commercial environments.</p>
+              <div class="syntra-metric-meter">
+                <div class="syntra-meter-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SHIPPED PRODUCTS & PLATFORMS (PROJECTS BENTO)
+         ========================================== -->
+    <section id="projects" class="section">
+      <div class="container-x">
+        <div class="section-head">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            ENGINEERED &amp; DEPLOYED
+          </div>
+          <h2 class="h2">Shipped Products &amp; Platforms</h2>
+          <p class="lead">Deterministic architecture, enterprise AI pipelines, and zero-compromise cyber defense.</p>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">All Systems (5)</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; Intelligence</button>
+          <button type="button" class="filter-btn" data-filter="web">Live Web Apps</button>
+          <button type="button" class="filter-btn" data-filter="cyber">Cyber Defense</button>
+          <button type="button" class="filter-btn" data-filter="deck">Interactive Demos</button>
+        </div>
+
+        <!-- Bento Grid Container -->
+        <div class="bento-grid">
+
+          <!-- 1. SENTINEL SHIELD AI (Col-Span 7 - Flagship) -->
+          <div class="col-span-7 project-item" data-category="ai cyber">
+            <div class="tile spot project-card">
+              <div class="project-meta-row">
+                <div class="code-chip">
+                  <span class="status-dot"></span>
+                  FLAGSHIP CYBER-SAFETY
+                </div>
+                <div class="feature-badge">Zero-Knowledge Crypto</div>
+              </div>
+              <h3 class="project-title">Sentinel Shield AI</h3>
+              <p class="project-desc">
+                An advanced client-side cyber-defense workspace. Features real-time heuristic phishing detection, zero-knowledge local password entropy calculation, and an offline-first conversational security advisor powered by lightweight in-browser NLP.
+              </p>
+              <div class="tag-cloud">
+                <span class="tech-tag">WebCrypto API</span>
+                <span class="tech-tag">Heuristic Scanner</span>
+                <span class="tech-tag">Local NLP</span>
+                <span class="tech-tag">Zero Telemetry</span>
+                <span class="tech-tag">HTML5 / Vanilla JS</span>
+              </div>
+              <div class="project-actions">
+                <a href="demos/sentinel-shield.html" class="btn btn-midnight js-open-demo" data-demo-title="Sentinel Shield AI — Interactive Cyber Defense">
+                  <span>Launch Live Workspace</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
+                </a>
+                <a href="demos/sentinel-shield.html" target="_blank" class="btn btn-ghost">
+                  <span>Direct Tab ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. FOCUSFORGE (Col-Span 5 - Productivity Suite) -->
+          <div class="col-span-5 project-item" data-category="web ai">
+            <div class="tile spot project-card">
+              <div class="project-meta-row">
+                <div class="code-chip">
+                  <span class="status-dot"></span>
+                  LIVE ON VERCEL
+                </div>
+                <div class="feature-badge">Flow State Engine</div>
+              </div>
+              <h3 class="project-title">FocusForge</h3>
+              <p class="project-desc">
+                A high-performance deep-work command center engineered for sustained focus, task prioritization, binaural focus audio routing, and distraction mitigation.
+              </p>
+              <div class="tag-cloud">
+                <span class="tech-tag">Next.js</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">TailwindCSS</span>
+                <span class="tech-tag">Vercel Edge</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-midnight">
+                  <span>Launch FocusForge ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CIVILASSIST AI (Col-Span 6 - Enterprise AI) -->
+          <div class="col-span-6 project-item" data-category="ai web">
+            <div class="tile spot project-card">
+              <div class="project-meta-row">
+                <div class="code-chip">
+                  <span class="status-dot"></span>
+                  LIVE ENTERPRISE PLATFORM
+                </div>
+                <div class="feature-badge">Civil Engineering AI</div>
+              </div>
+              <h3 class="project-title">CivilAssist AI</h3>
+              <p class="project-desc">
+                Enterprise-grade intelligence dashboard for civil engineers and infrastructure architects. Streamlines compliance verification, structural load formulas, and real-time site analytics.
+              </p>
+              <div class="tag-cloud">
+                <span class="tech-tag">AI Workflows</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Structural ML</span>
+                <span class="tech-tag">Vercel Deployment</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-midnight">
+                  <span>Open Command Dashboard ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. JARVIS v7 & v8 AI SYSTEM (Col-Span 6 - 3D Gesture Engine) -->
+          <div class="col-span-6 project-item" data-category="ai cyber deck">
+            <div class="tile spot project-card">
+              <div class="project-meta-row">
+                <div class="code-chip">
+                  <span class="status-dot"></span>
+                  OPENGL 3D ARCHITECTURE
+                </div>
+                <div class="feature-badge">Gesture &amp; Voice</div>
+              </div>
+              <h3 class="project-title">JARVIS v7 / v8 AI Engine</h3>
+              <p class="project-desc">
+                Futuristic autonomous intelligence system featuring 3D OpenGL particle holographic visuals, low-latency computer vision gesture control, and offline voice command synthesis.
+              </p>
+              <div class="tag-cloud">
+                <span class="tech-tag">Python 3</span>
+                <span class="tech-tag">PyOpenGL</span>
+                <span class="tech-tag">MediaPipe</span>
+                <span class="tech-tag">Voice Synthesis</span>
+              </div>
+              <div class="project-actions">
+                <a href="demos/jarvis-viewer.html" class="btn btn-midnight js-open-demo" data-demo-title="JARVIS v7/v8 Architecture &amp; Source Code Viewer">
+                  <span>Inspect Code &amp; Architecture</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. CYBER SHIELD EXECUTIVE DECK (Col-Span 12 - Executive) -->
+          <div class="col-span-12 project-item" data-category="deck cyber">
+            <div class="tile spot project-card" style="flex-direction: row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+              <div style="max-width: 680px;">
+                <div class="code-chip" style="margin-bottom:12px;">
+                  <span class="status-dot"></span>
+                  10-SLIDE INTERACTIVE PRESENTATION
+                </div>
+                <h3 class="project-title" style="margin-bottom:8px;">Cyber Shield Executive Architecture Deck</h3>
+                <p class="project-desc" style="margin-bottom:0;">
+                  A full-screen interactive slide deck showcasing the threat modeling, cryptography vectors, and zero-trust engineering principles behind Krushnaraj's security systems.
+                </p>
+              </div>
+              <div>
+                <a href="demos/cyber-shield-deck.html" class="btn btn-midnight js-open-demo" data-demo-title="Cyber Shield Architecture Deck — 10 Interactive Slides">
+                  <span>Launch Executive Deck ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ANTHEM AUDIO PLAYER SECTION (MIDNIGHT SOUNDBOARD)
+         ========================================== -->
+    <section id="anthem" class="section">
+      <div class="container-x">
+        <div class="tile spot audio-card" style="max-width: 900px; margin: 0 auto;">
+          <div class="audio-header">
+            <div class="audio-disk">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path>
+              </svg>
+            </div>
+            <div style="flex-grow:1;">
+              <div class="code-chip" style="margin-bottom: 6px;">ORIGINAL SOUNDTRACK</div>
+              <h3 style="font-family:var(--font-serif); font-size:22px; font-weight:700;">The Royal Anthem of Krushnarajsinh</h3>
+              <p style="font-size:13px; color:var(--ink-2);">Custom symphonic score celebrating the Raa Chudasama heritage &amp; modern engineering vision.</p>
+            </div>
+            <button type="button" class="audio-play-trigger js-play-btn" aria-label="Play Anthem">
+              <span class="play-icon-svg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
+              </span>
+              <span class="pause-icon-svg" style="display:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Scrubber & Time Display -->
+          <div class="audio-scrubber" title="Click to seek">
+            <div class="audio-progress-bar js-audio-progress-fill"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:12px; color:var(--ink-3);">
+            <span class="js-audio-time">0:00</span>
+            <div class="equalizer-wave">
+              <div class="sound-bar"></div>
+              <div class="sound-bar"></div>
+              <div class="sound-bar"></div>
+              <div class="sound-bar"></div>
+              <div class="sound-bar"></div>
+            </div>
+            <span class="js-audio-duration">0:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         THE CHUDASAMA LEGACY (ROYAL HERITAGE)
+         ========================================== -->
+    <section id="heritage" class="section">
+      <div class="container-x">
+        <div class="tile spot heritage-card">
+          <div style="text-align:center;">
+            <img src="assets/img/raa-chudasama-emblem.jpg" alt="Official Royal Seal of Raa Chudasama Dynasty" class="heritage-seal-img"/>
+            <div class="eyebrow-star">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+              રા' (RAA) · SOVEREIGN DYNASTY OF SORATH
+            </div>
+            <h2 class="royal-title">The Chudasama Legacy</h2>
+            <p class="lead" style="margin: 16px auto 0; max-width:760px;">
+              Reigning for over six centuries (875–1472 CE) across Saurashtra from the formidable citadel of Uparkot and Junagadh. Krushnarajsinh descends from this legendary lineage of warrior-kings whose valor and unwavering sovereignty shaped the cultural spine of Gujarat.
+            </p>
+          </div>
+
+          <div class="heritage-grid">
+            <div class="heritage-pillar">
+              <h4>🏛️ Kingdom of Sorath</h4>
+              <p>Centuries of sovereign rule from historic capitals Junagadh and Vanthali, defending cultural independence against imperial conquests.</p>
+            </div>
+            <div class="heritage-pillar">
+              <h4>👑 Revered Monarchs</h4>
+              <p>Celebrated kings including <em>Ra Navghan</em>, <em>Raa Khengar</em>, and <em>Ra Mandalika III</em> — immortally sung in Gujarati bardic literature.</p>
+            </div>
+            <div class="heritage-pillar">
+              <h4>⚔️ Fortress of Uparkot</h4>
+              <p>Ancient monolithic rock-cut Buddhist caves, impregnable triple-ring ramparts, and the sacred wells of Navghan Kuvo and Adi Kadi Vav.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FATHER TRIBUTE: INDRAVIJAYSINH CHUDASAMA
+         ========================================== -->
+    <section id="father" class="section">
+      <div class="container-x">
+        <div class="tile spot father-card" style="max-width: 980px; margin: 0 auto;">
+          <img src="assets/img/father-indravijaysinh.jpg" alt="Indravijaysinh Chudasama — President of Rajput Samaj, Bhayavadar" class="father-img"/>
+          <div>
+            <div class="eyebrow-star">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+              PILLAR OF PRINCIPLE &amp; SERVICE
+            </div>
+            <h3 style="font-family:var(--font-serif); font-size:clamp(24px, 3vw, 34px); font-weight:800; margin-bottom:8px;">
+              Indravijaysinh Chudasama
+            </h3>
+            <p style="font-family:var(--font-mono); font-size:13px; color:var(--brand); margin-bottom:18px;">
+              President, Rajput Samaj (Bhayavadar) · Leader, Bharatiya Janata Party (BJP), Rajkot
+            </p>
+            <p style="font-size:15px; color:var(--ink-2); line-height:1.7;">
+              A distinguished leader devoted to social unity, traditional Rajput values, and selfless public governance. Through his stewardship of the Rajput Samaj and active political service with the BJP in Rajkot district, Indravijaysinh has championed community development, youth education, and cultural preservation. His integrity and steadfast courage serve as Krushnarajsinh's primary guiding compass.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PERSONAL MOMENTS: 3-CARD PORTRAIT LIGHTBOX
+         ========================================== -->
+    <section id="moments" class="section">
+      <div class="container-x">
+        <div class="section-head">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            THE JOURNEY BEHIND THE CODE
+          </div>
+          <h2 class="h2">Character, Clarity &amp; Drive</h2>
+          <p class="lead">Glimpses of Krushnarajsinh — ambition, quiet resilience, and boundless horizons.</p>
+        </div>
+
+        <!-- 3D Photos Curved Cylinder Reel -->
+        <div class="photos-hero" data-photos-hero data-tilt="3" style="margin-bottom: 48px;">
+          <div class="photos-hero-band" data-photos-band aria-hidden="true"
+               data-images='[
+                 {"src": "assets/img/krushnaraj-car.jpg", "alt": "Forward Momentum · Driven by Ambition"},
+                 {"src": "assets/img/krushnaraj-rock.jpg", "alt": "Grounded in Clarity · Resolute & Composed"},
+                 {"src": "assets/img/krushnaraj-ocean.jpg", "alt": "Boundless Vision · Limitless Horizons"},
+                 {"src": "assets/img/father-indravijaysinh.jpg", "alt": "Indravijaysinh Chudasama · Pillar of Service"},
+                 {"src": "assets/img/raa-chudasama-emblem.jpg", "alt": "Royal Seal of Raa Chudasama Dynasty"}
+               ]'></div>
+          <div class="photos-hero-scrim" aria-hidden="true"></div>
+
+          <div class="photos-hero-inner">
+            <div class="eyebrow-star">
+              <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+              PERSONAL MOMENTS · 3D PHOTO REEL
+            </div>
+            <h3 class="display" style="font-size:clamp(26px, 3.6vw, 42px); line-height:1.1; margin-top:12px;">
+              Legacy in Motion,<br/>
+              <em class="glint">Rooted in Heritage.</em>
+            </h3>
+            <p class="lead" style="max-width: 600px; margin: 12px auto 0; font-size:14px;">
+              Photographs curve through the 3D cylinder. Explore the drive, ancestral roots, and vision of Krushnarajsinh Chudasama.
+            </p>
+          </div>
+
+          <div class="project-hero-caption" aria-hidden="true">
+            FORWARD MOMENTUM · GROUNDED IN CLARITY · BOUNDLESS HORIZON · FATHER TRIBUTE · RAA SEALS
+          </div>
+        </div>
+
+        <div class="portrait-grid">
+          <!-- Portrait 1: Car / Forward Momentum -->
+          <div class="portrait-card tile spot" title="Click to expand view">
+            <img src="assets/img/krushnaraj-car.jpg" alt="Krushnarajsinh Chudasama — Forward Momentum"/>
+            <div class="portrait-overlay">
+              <div class="portrait-badge">🚗 DRIVEN BY AMBITION</div>
+              <h4 class="portrait-title">Forward Momentum</h4>
+              <p style="font-size:13px; color:var(--ink-2);">Hunger for continuous progression and relentless execution.</p>
+            </div>
+          </div>
+
+          <!-- Portrait 2: Rock / Grounded -->
+          <div class="portrait-card tile spot" title="Click to expand view">
+            <img src="assets/img/krushnaraj-rock.jpg" alt="Krushnarajsinh Chudasama — Grounded in Clarity"/>
+            <div class="portrait-overlay">
+              <div class="portrait-badge">🏔️ GROUNDED &amp; RESOLUTE</div>
+              <h4 class="portrait-title">Grounded in Clarity</h4>
+              <p style="font-size:13px; color:var(--ink-2);">Composure under high stakes, rooted in timeless ancestral values.</p>
+            </div>
+          </div>
+
+          <!-- Portrait 3: Ocean / Vision -->
+          <div class="portrait-card tile spot" title="Click to expand view">
+            <img src="assets/img/krushnaraj-ocean.jpg" alt="Krushnarajsinh Chudasama — Boundless Horizon"/>
+            <div class="portrait-overlay">
+              <div class="portrait-badge">🌊 LIMITLESS HORIZON</div>
+              <h4 class="portrait-title">Boundless Vision</h4>
+              <p style="font-size:13px; color:var(--ink-2);">Looking far past existing constraints to build enduring institutions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PUBLIC SPEAKING & COMPETITIVE HONORS
+         ========================================== -->
+    <section id="speaking" class="section">
+      <div class="container-x">
+        <div class="section-head">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            ORATORY &amp; COMPETITIVE EXCELLENCE
+          </div>
+          <h2 class="h2">The Voice Is The Bridge</h2>
+          <p class="lead">Distinctions earned in national and international competitive arenas.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="tile spot timeline-card">
+            <div class="award-icon">🏆</div>
+            <div class="code-chip" style="margin-bottom:8px;">WSRO CONFERRED</div>
+            <h4 style="font-family:var(--font-serif); font-size:18px; margin-bottom:8px;">Judges' Choice Award</h4>
+            <p style="font-size:13.5px; color:var(--ink-2);">Awarded at the World STEM &amp; Robotics Olympiad for groundbreaking technological originality and poise.</p>
+          </div>
+
+          <div class="tile spot timeline-card">
+            <div class="award-icon">🥇</div>
+            <div class="code-chip" style="margin-bottom:8px;">CHAMPIONSHIP GOLD</div>
+            <h4 style="font-family:var(--font-serif); font-size:18px; margin-bottom:8px;">Sahodaya Inter-School Debate</h4>
+            <p style="font-size:13.5px; color:var(--ink-2);">First place overall debater across multi-region schools, prevailing through rigorous rebuttal rounds.</p>
+          </div>
+
+          <div class="tile spot timeline-card">
+            <div class="award-icon">🌐</div>
+            <div class="code-chip" style="margin-bottom:8px;">DIPLOMATIC DISTINCTION</div>
+            <h4 style="font-family:var(--font-serif); font-size:18px; margin-bottom:8px;">Model United Nations (MUN)</h4>
+            <p style="font-size:13.5px; color:var(--ink-2);">Recognized as Outstanding Delegate for geopolitical crisis resolution, multilateral caucus persuasion, and policy draftsmanship.</p>
+          </div>
+
+          <div class="tile spot timeline-card">
+            <div class="award-icon">🎙️</div>
+            <div class="code-chip" style="margin-bottom:8px;">ORATORY &amp; COMPERING</div>
+            <h4 style="font-family:var(--font-serif); font-size:18px; margin-bottom:8px;">Public Speaking &amp; Anchoring</h4>
+            <p style="font-size:13.5px; color:var(--ink-2);">Seasoned master of ceremonies commanding large auditoriums with gravitas, humor, and intellectual clarity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ENGINEERING PRINCIPLES (ABOUT)
+         ========================================== -->
+    <section id="about" class="section">
+      <div class="container-x">
+        <div class="section-head">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            ARCHITECTURAL PHILOSOPHY
+          </div>
+          <h2 class="h2">Engineering Without Compromise</h2>
+          <p class="lead">Three non-negotiable standards upheld across every codebase and platform.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="col-span-4 tile spot" style="padding: 32px;">
+            <div style="font-family:var(--font-mono); font-size:24px; color:var(--brand); margin-bottom:12px;">01</div>
+            <h4 style="font-family:var(--font-serif); font-size:20px; margin-bottom:10px;">Real Work, Real Demos</h4>
+            <p style="font-size:14px; color:var(--ink-2); line-height:1.65;">
+              I do not showcase conceptual mockups. Every platform highlighted here is deployed, clickable, and verifiable in public view.
+            </p>
+          </div>
+          <div class="col-span-4 tile spot" style="padding: 32px;">
+            <div style="font-family:var(--font-mono); font-size:24px; color:var(--brand); margin-bottom:12px;">02</div>
+            <h4 style="font-family:var(--font-serif); font-size:20px; margin-bottom:10px;">Structure Before Style</h4>
+            <p style="font-size:14px; color:var(--ink-2); line-height:1.65;">
+              Aesthetics without rigorous underlying architecture are hollow. Every project is anchored on mathematical algorithms, type safety, and clean separation of concerns.
+            </p>
+          </div>
+          <div class="col-span-4 tile spot" style="padding: 32px;">
+            <div style="font-family:var(--font-mono); font-size:24px; color:var(--brand); margin-bottom:12px;">03</div>
+            <h4 style="font-family:var(--font-serif); font-size:20px; margin-bottom:10px;">Absolute Privacy by Default</h4>
+            <p style="font-size:14px; color:var(--ink-2); line-height:1.65;">
+              From Sentinel Shield's zero-knowledge cryptography to client-side heuristics, your data remains strictly yours — zero tracking, zero unauthorized telemetry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INTERACTIVE ACCORDION FAQ (MIDNIGHT STYLE)
+         ========================================== -->
+    <section id="faq" class="section">
+      <div class="container-x">
+        <div class="section-head">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            QUESTIONS BEFORE COLLABORATING
+          </div>
+          <h2 class="h2">Answers to Common Inquiries</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span><span class="faq-number">01</span>What technologies and stacks do you specialize in?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              I specialize in full-stack AI engineering, Next.js/React, TypeScript, Python (FastAPI, PyTorch, MediaPipe), WebCrypto cryptographic algorithms, OpenGL 3D computer vision engines, and high-performance serverless cloud architecture deployed across Vercel and edge runtimes.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span><span class="faq-number">02</span>What is the mission of Younglancers?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Younglancers is a curated collective of high-aptitude young developers, designers, and creators who deliver production-ready digital products. We work directly with startups, businesses, and research initiatives on real commercial deliverables with zero bureaucracy.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span><span class="faq-number">03</span>Can I run the Sentinel Shield and JARVIS demos locally?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes! Sentinel Shield AI runs 100% in your browser with zero external server dependencies. You can run it right now from the interactive modal or open it directly in its own tab. The JARVIS system includes complete Python source code for both v7 and v8 engines viewable in the built-in code viewer.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span><span class="faq-number">04</span>What is the story behind the Raa Chudasama heritage?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              The Chudasama dynasty of Saurashtra ruled the ancient kingdom of Sorath (Junagadh and Vanthali) from 875 to 1472 CE with monarchs carrying the royal title 'Ra' (રા). The dynasty is famed for the construction and defense of the Uparkot fortress and steadfast adherence to honor. Krushnarajsinh preserves this historic family heritage with pride.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span><span class="faq-number">05</span>Are you open to high-impact projects or leadership roles?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes, I am actively open to select engineering partnerships, founding engineer roles, AI architecture consulting, and high-stakes oratory / competitive speaking engagements. Reach out directly via email.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT & GRAND FINALE (HAND IT OFF TONIGHT)
+         ========================================== -->
+    <section id="contact" class="section">
+      <div class="container-x">
+        <div class="tile spot finale-card">
+          <div class="eyebrow-star">
+            <svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0 -6Q0 0 6 0Q0 0 0 6Q0 0 -6 0Q0 0 0 -6Z" fill="currentColor"></path></svg>
+            DIRECT LINE OF COMMUNICATION
+          </div>
+          <h2 class="display" style="font-size:clamp(32px, 5.2vw, 68px); max-width:850px; margin: 0 auto;">
+            Let's build something <em class="glint">exceptional.</em>
+          </h2>
+          <p class="lead" style="margin: 20px auto 0;">
+            Whether it's an ambitious AI architecture, a production web platform, or a collaborative venture with Younglancers, reach out directly.
+          </p>
+
+          <!-- Copy Email Pill -->
+          <div>
+            <button type="button" class="email-copy-pill js-copy-email" title="Click to copy email address">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>krushuchudasama03@gmail.com</span>
+              <span class="code-chip" style="font-size:10px; margin-left:6px;">COPY</span>
+            </button>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+            <a href="mailto:krushuchudasama03@gmail.com" class="btn-liquid">
+              <span class="liquid-glass" aria-hidden="true"></span>
+              <span class="liquid-refraction" aria-hidden="true"></span>
+              <span class="liquid-warp" aria-hidden="true"></span>
+              <span class="liquid-label">
+                Send Direct Email
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" x2="11" y1="2" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </span>
+            </a>
+            <a href="https://github.com/krushuchudasama03" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>GitHub Repositories ↗</span>
+            </a>
+            <a href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>Younglancers ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       SITE FOOTER
+       ========================================== -->
+  <footer class="site-footer">
+    <div class="container-x">
+      <div class="footer-top">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <a href="#top" style="font-family:var(--font-serif); font-size:20px; font-weight:700; color:var(--ink);">
+            KRUSHNARAJ CHUDASAMA
+          </a>
+          <span class="code-chip">
+            <span class="status-dot"></span>
+            ALL SYSTEMS READY
+          </span>
+        </div>
+
+        <div style="display:flex; gap:20px; flex-wrap:wrap; font-size:13.5px;">
+          <a href="#top">Top</a>
+          <a href="#younglancers">Younglancers</a>
+          <a href="#projects">Shipped</a>
+          <a href="#anthem">Anthem</a>
+          <a href="#heritage">Heritage</a>
+          <a href="#father">Legacy</a>
+          <a href="#speaking">Honors</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Krushnarajsinh Chudasama. Engineered with the Midnight v2 design aesthetic.
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-3);">PALETTE:</span>
+          <div class="accent-selector" role="radiogroup" aria-label="Footer Accent Switcher">
+            <button type="button" class="accent-btn active" data-color="champagne" aria-label="Champagne Accent"></button>
+            <button type="button" class="accent-btn" data-color="moonstone" aria-label="Moonstone Accent"></button>
+            <button type="button" class="accent-btn" data-color="amethyst" aria-label="Amethyst Accent"></button>
+            <button type="button" class="accent-btn" data-color="aurora" aria-label="Aurora Accent"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       LIQUID GLASS SVG FILTER (REFRACTION LAYER)
+       ========================================== -->
+  <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/>
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/>
+        <feComposite in="finalBlur" in2="finalBlur" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ==========================================
+       HIDDEN AUDIO ELEMENT
+       ========================================== -->
+  <audio id="main-audio" src="assets/audio/anthem.mp3" preload="metadata"></audio>
+
+  <!-- ==========================================
+       FLOATING AUDIO MINI-DOCK (PERSISTENT SCROLL)
+       ========================================== -->
+  <div id="floating-audio-dock" class="floating-audio-dock">
+    <button type="button" class="audio-play-trigger js-play-btn" style="width:34px; height:34px;" aria-label="Play Royal Anthem">
+      <span class="play-icon-svg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.55.83l12-7.5a1 1 0 000-1.66l-12-7.5A1 1 0 007 4.5z"/></svg>
+      </span>
+      <span class="pause-icon-svg" style="display:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+      </span>
+    </button>
+    <div style="display:flex; flex-direction:column; line-height:1.2;">
+      <span style="font-family:var(--font-serif); font-size:12px; font-weight:700; color:var(--ink);">Royal Anthem</span>
+      <span style="font-family:var(--font-mono); font-size:10px; color:var(--brand-ink);" class="js-audio-time">0:00</span>
+    </div>
+    <div class="equalizer-wave" style="height:16px;">
+      <div class="sound-bar" style="width:2px;"></div>
+      <div class="sound-bar" style="width:2px;"></div>
+      <div class="sound-bar" style="width:2px;"></div>
     </div>
   </div>
 
-  <!-- Interactive Image Lightbox Modal (For Moments, Emblem, and Father Portrait) -->
-  <div class="lightbox-modal" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Photo View">
-    <div class="lightbox-backdrop"></div>
-    <div class="lightbox-content-box">
-      <button class="lightbox-close-btn" id="lightbox-close" aria-label="Close Image Lightbox">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="lightbox-img-wrap">
-        <img id="lightbox-img" src="" alt="Expanded View">
+  <!-- ==========================================
+       COMMAND PALETTE (CMD+K / CTRL+K) MODAL
+       ========================================== -->
+  <div id="cmd-modal" class="cmd-modal-backdrop" aria-hidden="true">
+    <div class="cmd-palette">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a project, section, or action... (e.g. FocusForge, Sentinel, Anthem)" autocomplete="off" spellcheck="false"/>
       </div>
-      <div class="lightbox-caption-bar">
-        <div class="lightbox-title" id="lightbox-title"></div>
-        <div class="lightbox-desc" id="lightbox-desc"></div>
+      <ul id="cmd-results" class="cmd-results">
+        <!-- Rendered dynamically by main.js -->
+      </ul>
+      <div style="padding: 10px 16px; border-top: 1px solid var(--line); font-family:var(--font-mono); font-size:11px; color:var(--ink-3); display:flex; justify-content:space-between;">
+        <span>Navigate: <kbd>↑</kbd> <kbd>↓</kbd></span>
+        <span>Select: <kbd>Enter</kbd></span>
+        <span>Close: <kbd>Esc</kbd></span>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript Modules -->
-  <script src="assets/js/grid-threads.js"></script>
+  <!-- ==========================================
+       LIVE DEMO VIEWER MODAL
+       ========================================== -->
+  <div id="demo-modal" class="demo-modal-backdrop" aria-hidden="true">
+    <div class="demo-modal-window">
+      <div class="demo-modal-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="status-dot"></span>
+          <span id="demo-title" style="font-family:var(--font-serif); font-size:16px; font-weight:700; color:var(--ink);">Interactive System Demo</span>
+        </div>
+        <button type="button" id="demo-close" style="color:var(--ink-2); font-size:24px; cursor:pointer;" aria-label="Close Demo">&times;</button>
+      </div>
+      <iframe id="demo-iframe" class="demo-modal-iframe" src="about:blank" title="Interactive Demo Viewport"></iframe>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PORTRAIT LIGHTBOX MODAL
+       ========================================== -->
+  <div id="portrait-lightbox" class="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <img id="lightbox-img" src="" alt="Expanded Portrait View"/>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TOAST NOTIFICATION COMPONENT
+       ========================================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================
+       SCRIPTS: AUDIO PLAYER, CELESTIAL CANVAS & MAIN
+       ========================================== -->
   <script src="assets/js/audio-player.js"></script>
+  <script src="assets/js/grid-threads.js"></script>
+  <script src="assets/js/tilt-3d.js"></script>
+  <script src="assets/js/project-hero.js"></script>
+  <script src="assets/js/photos-hero.js"></script>
+  <script src="assets/js/sushi-conveyor.js"></script>
+  <script src="assets/js/syntra-core.js"></script>
+  <script src="assets/js/custom-cursor.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

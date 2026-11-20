@@ -1,0 +1,4 @@
+.backup_pre_midnight/
+.freebuff/
+.tmp-*
+node_modules/
