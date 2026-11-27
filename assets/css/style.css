@@ -4,37 +4,38 @@
    Crystalline Glassmorphism, Tactile Spotlights, and Monumental Typography.
    ========================================================================== */
 
-/* --- ROOT DESIGN TOKENS & MIDNIGHT THEME VARIABLES --- */
+/* --- ROOT DESIGN TOKENS & RELAY DARK THEME VARIABLES --- */
+/* Relay Template: Pure black background with electric lime (#a3ff00) accent */
 :root {
-  /* Color Palette - Default Nocturnal Midnight Dark Theme */
-  --paper: #080d1a;
-  --surface: #0e1529;
-  --surface-2: #141f3b;
-  --surface-3: #1a284c;
-  --surface-glass: rgba(14, 21, 41, 0.72);
-  --surface-elevated: #111a33;
+  /* Color Palette - Relay Dark Theme: Black & Lime */
+  --paper: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #111111;
+  --surface-3: #1a1a1a;
+  --surface-glass: rgba(10, 10, 10, 0.85);
+  --surface-elevated: #0d0d0d;
 
-  --ink: #ede9e1;
-  --ink-2: #a5aec7;
-  --ink-3: #75809f;
+  --ink: #f0f0f0;
+  --ink-2: #b0b0b0;
+  --ink-3: #707070;
   --ink-contrast: #ffffff;
 
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --line-glow: rgba(217, 183, 126, 0.28);
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --line-glow: rgba(163, 255, 0, 0.35);
 
-  --card-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65), 0 10px 24px -10px rgba(0, 0, 0, 0.4);
-  --card-hover-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--brand-line);
+  --card-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.8), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  --card-hover-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--brand-line);
 
-  /* Default Brand Accent: Champagne Gold (#d9b77e) */
-  --brand: #d9b77e;
-  --brand-ink: #faecd5;
-  --brand-glint: #fff2db;
-  --brand-soft: rgba(217, 183, 126, 0.12);
-  --brand-line: rgba(217, 183, 126, 0.35);
-  --brand-glow: rgba(217, 183, 126, 0.45);
-  --brand-solid-text: #1a1205;
+  /* Relay Brand Accent: Electric Lime (#a3ff00) */
+  --brand: #a3ff00;
+  --brand-ink: #d4ff99;
+  --brand-glint: #e6ffcc;
+  --brand-soft: rgba(163, 255, 0, 0.1);
+  --brand-line: rgba(163, 255, 0, 0.3);
+  --brand-glow: rgba(163, 255, 0, 0.5);
+  --brand-solid-text: #000000;
 
   /* Typography */
   --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
@@ -51,45 +52,45 @@
   --max-w: 1240px;
 }
 
-/* --- ACCENT COLOR VARIANTS (MIDNIGHT V2 SPECIFICATION) --- */
+/* --- ACCENT COLOR VARIANTS (RELAY DARK MODE SPECIFICATION) --- */
 [data-accent="champagne"] {
-  --brand: #d9b77e;
-  --brand-ink: #faecd5;
-  --brand-glint: #fff2db;
-  --brand-soft: rgba(217, 183, 126, 0.12);
-  --brand-line: rgba(217, 183, 126, 0.35);
-  --brand-glow: rgba(217, 183, 126, 0.45);
-  --brand-solid-text: #1a1205;
+  --brand: #a3ff00;
+  --brand-ink: #d4ff99;
+  --brand-glint: #e6ffcc;
+  --brand-soft: rgba(163, 255, 0, 0.1);
+  --brand-line: rgba(163, 255, 0, 0.3);
+  --brand-glow: rgba(163, 255, 0, 0.5);
+  --brand-solid-text: #000000;
 }
 
 [data-accent="moonstone"] {
-  --brand: #a9bdeb;
-  --brand-ink: #e5ecff;
-  --brand-glint: #f2f6ff;
-  --brand-soft: rgba(169, 189, 235, 0.12);
-  --brand-line: rgba(169, 189, 235, 0.35);
-  --brand-glow: rgba(169, 189, 235, 0.45);
-  --brand-solid-text: #0b152d;
+  --brand: #7fff7f;
+  --brand-ink: #b8ffb8;
+  --brand-glint: #d4ffd4;
+  --brand-soft: rgba(127, 255, 127, 0.1);
+  --brand-line: rgba(127, 255, 127, 0.3);
+  --brand-glow: rgba(127, 255, 127, 0.5);
+  --brand-solid-text: #000000;
 }
 
 [data-accent="amethyst"] {
-  --brand: #bba5ee;
-  --brand-ink: #f0eaff;
-  --brand-glint: #f8f5ff;
-  --brand-soft: rgba(187, 165, 238, 0.12);
-  --brand-line: rgba(187, 165, 238, 0.35);
-  --brand-glow: rgba(187, 165, 238, 0.45);
-  --brand-solid-text: #170d2b;
+  --brand: #c5ff00;
+  --brand-ink: #e2ff99;
+  --brand-glint: #f0ffcc;
+  --brand-soft: rgba(197, 255, 0, 0.1);
+  --brand-line: rgba(197, 255, 0, 0.3);
+  --brand-glow: rgba(197, 255, 0, 0.5);
+  --brand-solid-text: #000000;
 }
 
 [data-accent="aurora"] {
-  --brand: #8fd6c1;
-  --brand-ink: #e1faf2;
-  --brand-glint: #f0fdf9;
-  --brand-soft: rgba(143, 214, 193, 0.12);
-  --brand-line: rgba(143, 214, 193, 0.35);
-  --brand-glow: rgba(143, 214, 193, 0.45);
-  --brand-solid-text: #052119;
+  --brand: #00ff88;
+  --brand-ink: #99ffcc;
+  --brand-glint: #ccffe6;
+  --brand-soft: rgba(0, 255, 136, 0.1);
+  --brand-line: rgba(0, 255, 136, 0.3);
+  --brand-glow: rgba(0, 255, 136, 0.5);
+  --brand-solid-text: #000000;
 }
 
 /* --- LIGHT THEME OPTION (MIDNIGHT DAYLIGHT SPECIFICATION) --- */
@@ -2756,4 +2757,418 @@ body.audio-is-playing .sound-bar:nth-child(5) { animation: sound-bounce 0.9s inf
   height: 100%;
   background: linear-gradient(90deg, var(--brand), var(--brand-glint));
   border-radius: 2px;
+}
+
+/* ==========================================================================
+   RELAY TEMPLATE — 3D ANIMATIONS (GetLayers.ai Relay: Black & Lime)
+   - Lime light ring that counts the page in
+   - Tilting glass window effect
+   - Out-of-focus to in-focus section reveals
+   - Fold-in / fold-out plate animations
+   ========================================================================== */
+
+/* --- 1. RELAY LIME LIGHT RING --- */
+.relay-light-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.relay-light-ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  opacity: 0;
+  animation: relay-ring-count-in 2s var(--ease-soft) forwards;
+  box-shadow: 0 0 60px var(--brand-glow), 0 0 120px rgba(163, 255, 0, 0.15), inset 0 0 60px rgba(163, 255, 0, 0.05);
+}
+
+.relay-light-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1200px;
+  height: 1200px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(163, 255, 0, 0.15);
+  opacity: 0;
+  animation: relay-ring-count-in 2.5s var(--ease-soft) 0.3s forwards;
+  box-shadow: 0 0 40px rgba(163, 255, 0, 0.08);
+}
+
+@keyframes relay-ring-count-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.5) rotate(0deg);
+  }
+  40% {
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(1) rotate(180deg);
+  }
+}
+
+/* --- 2. RELAY VERTICAL LIGHT STREAM --- */
+.relay-light-stream {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--brand) 20%,
+    var(--brand-glint) 50%,
+    var(--brand) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: relay-stream-flow 1.5s var(--ease-soft) 0.5s forwards;
+  filter: blur(1px);
+  box-shadow: 0 0 20px var(--brand-glow), 0 0 40px rgba(163, 255, 0, 0.2);
+}
+
+@keyframes relay-stream-flow {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.12;
+    transform: translateY(0);
+  }
+}
+
+/* --- 3. RELAY TILTING GLASS WINDOW --- */
+.relay-glass-window {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.6s var(--ease-soft);
+}
+
+.relay-glass-window:hover {
+  transform: rotateX(2deg) rotateY(-2deg) scale(1.01);
+}
+
+.relay-glass-window .tile {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(163, 255, 0, 0.03) 0%,
+      rgba(10, 10, 10, 0.9) 40%,
+      rgba(10, 10, 10, 0.95) 100%
+    );
+  border: 1px solid rgba(163, 255, 0, 0.12);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  position: relative;
+  overflow: hidden;
+}
+
+.relay-glass-window .tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--brand) 50%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+.relay-glass-window .tile::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(163, 255, 0, 0.04) 50%,
+    transparent 100%
+  );
+  transition: left 0.8s var(--ease-soft);
+}
+
+.relay-glass-window .tile:hover::after {
+  left: 100%;
+}
+
+/* --- 4. RELAY OUT-OF-FOCUS SECTION REVEAL --- */
+.relay-section-reveal {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(40px) scale(0.97);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    filter 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+}
+
+.relay-section-reveal.relay-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered children reveal */
+.relay-section-reveal .relay-stagger {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(25px);
+  transition:
+    opacity 0.7s var(--ease-soft),
+    filter 0.7s var(--ease-soft),
+    transform 0.7s var(--ease-soft);
+}
+
+.relay-section-reveal.relay-visible .relay-stagger {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(1) { transition-delay: 0.1s; }
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(2) { transition-delay: 0.2s; }
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(3) { transition-delay: 0.3s; }
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(4) { transition-delay: 0.4s; }
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(5) { transition-delay: 0.5s; }
+.relay-section-reveal.relay-visible .relay-stagger:nth-child(6) { transition-delay: 0.6s; }
+
+/* --- 5. RELAY FOLD-IN PLATE ANIMATION (Logo / Hero) --- */
+.relay-fold-plate {
+  display: inline-block;
+  animation: relay-fold-in 1.2s var(--ease-soft) forwards;
+  transform-origin: center top;
+}
+
+@keyframes relay-fold-in {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-90deg) scaleY(0.01);
+    filter: blur(4px);
+  }
+  40% {
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  70% {
+    transform: perspective(600px) rotateX(8deg) scaleY(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) scaleY(1);
+    filter: blur(0);
+  }
+}
+
+/* --- 6. RELAY HERO LOGO RING COUNT-IN --- */
+.relay-logo-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.relay-logo-ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  opacity: 0;
+  animation: relay-logo-ring-in 1.5s var(--ease-soft) 0.3s forwards;
+  box-shadow: 0 0 30px var(--brand-glow);
+}
+
+@keyframes relay-logo-ring-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2) rotate(-180deg);
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+/* --- 7. RELAY PRICING METER DRAG EFFECT --- */
+.relay-meter {
+  position: relative;
+  overflow: hidden;
+}
+
+.relay-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--brand-glint));
+  border-radius: inherit;
+  width: 0%;
+  transition: width 1.2s var(--ease-soft);
+  box-shadow: 0 0 12px var(--brand-glow);
+}
+
+.relay-visible .relay-meter-fill {
+  animation: relay-meter-fill 1.5s var(--ease-soft) 0.5s forwards;
+}
+
+@keyframes relay-meter-fill {
+  0% { width: 0%; }
+  100% { width: var(--meter-width, 70%); }
+}
+
+/* --- 8. RELAY DASHBOARD SECTION ANIMATION --- */
+.relay-dashboard-row {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(-20px);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    filter 0.6s var(--ease-soft),
+    transform 0.6s var(--ease-soft);
+}
+
+.relay-visible .relay-dashboard-row {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(0);
+}
+
+.relay-visible .relay-dashboard-row:nth-child(1) { transition-delay: 0.15s; }
+.relay-visible .relay-dashboard-row:nth-child(2) { transition-delay: 0.3s; }
+.relay-visible .relay-dashboard-row:nth-child(3) { transition-delay: 0.45s; }
+.relay-visible .relay-dashboard-row:nth-child(4) { transition-delay: 0.6s; }
+
+/* --- 9. RELAY AMBIENT LIME GLOW (Dark mode only) --- */
+[data-theme="dark"] .ambient-glow-1 {
+  background: radial-gradient(circle, rgba(163, 255, 0, 0.2) 0%, transparent 70%);
+  opacity: 0.08;
+}
+
+[data-theme="dark"] .ambient-glow-2 {
+  background: radial-gradient(circle, rgba(163, 255, 0, 0.15) 0%, transparent 70%);
+  opacity: 0.06;
+}
+
+/* --- 10. RELAY NAV LINK GLOW (Dark mode) --- */
+[data-theme="dark"] .nav-link {
+  position: relative;
+  transition: color 0.3s var(--ease-soft), text-shadow 0.3s var(--ease-soft);
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active {
+  color: var(--brand);
+  text-shadow: 0 0 20px var(--brand-glow);
+}
+
+[data-theme="dark"] .nav-lit {
+  background: var(--brand);
+  box-shadow: 0 0 12px var(--brand-glow);
+}
+
+/* --- 11. RELAY CARD HOVER GLOW (Dark mode) --- */
+[data-theme="dark"] .tile:hover {
+  border-color: rgba(163, 255, 0, 0.25);
+  box-shadow:
+    var(--card-edge),
+    var(--card-hover-shadow),
+    0 0 40px rgba(163, 255, 0, 0.06);
+}
+
+/* --- 12. RELAY BUTTON GLOW (Dark mode) --- */
+[data-theme="dark"] .btn-midnight {
+  background: linear-gradient(180deg, var(--brand) 0%, #88cc00 100%);
+  box-shadow: 0 4px 20px rgba(163, 255, 0, 0.3), 0 0 0 1px rgba(163, 255, 0, 0.2);
+}
+
+[data-theme="dark"] .btn-midnight:hover {
+  box-shadow: 0 8px 32px rgba(163, 255, 0, 0.4), 0 0 0 1px var(--brand);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-liquid {
+  border: 1px solid rgba(163, 255, 0, 0.2);
+  color: var(--brand);
+}
+
+[data-theme="dark"] .btn-liquid:hover {
+  border-color: var(--brand);
+  box-shadow: 0 0 20px rgba(163, 255, 0, 0.15);
+  color: var(--brand);
+}
+
+/* --- 13. RELAY EYEBROW BADGE GLOW (Dark mode) --- */
+[data-theme="dark"] .eyebrow-star {
+  background: rgba(163, 255, 0, 0.08);
+  border-color: rgba(163, 255, 0, 0.2);
+  box-shadow: 0 0 16px rgba(163, 255, 0, 0.08);
+}
+
+/* --- 14. RELAY SCROLLBAR (Dark mode) --- */
+[data-theme="dark"]::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-thumb {
+  background: rgba(163, 255, 0, 0.2);
+  border-radius: 4px;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 255, 0, 0.4);
+}
+
+/* --- 15. RELAY HEADER GLASS (Dark mode) --- */
+[data-theme="dark"] .header-bar {
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid rgba(163, 255, 0, 0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+/* --- 16. RELAY SELECTION (Dark mode) --- */
+[data-theme="dark"] ::selection {
+  background: var(--brand);
+  color: #000000;
 }
