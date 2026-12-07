@@ -28,6 +28,14 @@ import {
 } from "../data/portfolioData";
 import { formatTime, useAnthemAudio } from "../contexts/AudioContext";
 import { AccentColor, useTheme } from "../contexts/ThemeContext";
+import { Parallax, TiltSurface } from "./ScrollFX";
+import {
+  ChapterHeader,
+  ImageReveal,
+  ScrollWordmark,
+  StaggerGroup,
+  StaggerItem,
+} from "./MotionKit";
 
 export function YounglancersSection() {
   return (
@@ -317,25 +325,31 @@ export function HeritageSection() {
       <div className="mx-auto max-w-[1200px]">
         <div className="glass-tile rounded-[32px] p-7 sm:p-12">
           <div className="text-center max-w-[780px] mx-auto">
-            <img
-              src="assets/img/raa-chudasama-emblem.jpg"
-              alt="Official Royal Seal of Raa Chudasama Dynasty"
-              className="mx-auto h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover border-2 border-[var(--brand)]/60 shadow-xl"
-              loading="lazy"
+            <Parallax strength={18} className="mx-auto w-fit">
+              <ImageReveal className="h-24 w-24 rounded-full sm:h-28 sm:w-28">
+                <img
+                  src="assets/img/raa-chudasama-emblem.jpg"
+                  alt="Official Royal Seal of Raa Chudasama Dynasty"
+                  className="h-full w-full rounded-full object-cover border-2 border-[var(--brand)]/60 shadow-xl"
+                  loading="lazy"
+                />
+              </ImageReveal>
+            </Parallax>
+            <ChapterHeader
+              className="mt-8"
+              align="center"
+              index="04"
+              kicker="રા' (RAA) · SOVEREIGN DYNASTY OF SORATH"
+              lines={["The Chudasama", { text: "Legacy", accent: true }]}
+              lead={
+                <>
+                  Reigning for over six centuries (875–1472 CE) across Saurashtra
+                  from the formidable citadel of Uparkot and Junagadh. Krushnarajsinh
+                  descends from this legendary lineage of warrior-kings whose valor
+                  and unwavering sovereignty shaped the cultural spine of Gujarat.
+                </>
+              }
             />
-            <div className="mt-5 eyebrow-star mx-auto">
-              <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-              <span>રા&apos; (RAA) · SOVEREIGN DYNASTY OF SORATH</span>
-            </div>
-            <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-              The Chudasama Legacy
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-[var(--ink-2)] leading-relaxed">
-              Reigning for over six centuries (875–1472 CE) across Saurashtra
-              from the formidable citadel of Uparkot and Junagadh. Krushnarajsinh
-              descends from this legendary lineage of warrior-kings whose valor
-              and unwavering sovereignty shaped the cultural spine of Gujarat.
-            </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -380,12 +394,16 @@ export function FatherTributeSection() {
     >
       <div className="mx-auto max-w-[980px]">
         <div className="glass-tile rounded-[32px] p-7 sm:p-10 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-7 items-center">
-          <img
-            src="assets/img/father-indravijaysinh.jpg"
-            alt="Indravijaysinh Chudasama — President of Rajput Samaj, Bhayavadar"
-            className="w-full h-64 md:h-72 rounded-2xl object-cover border border-[var(--line-strong)] shadow-lg"
-            loading="lazy"
-          />
+          <Parallax strength={20}>
+            <ImageReveal className="rounded-2xl">
+              <img
+                src="assets/img/father-indravijaysinh.jpg"
+                alt="Indravijaysinh Chudasama — President of Rajput Samaj, Bhayavadar"
+                className="w-full h-64 md:h-72 rounded-2xl object-cover border border-[var(--line-strong)] shadow-lg"
+                loading="lazy"
+              />
+            </ImageReveal>
+          </Parallax>
           <div>
             <div className="eyebrow-star">
               <Sparkles className="w-3 h-3 text-[var(--brand)]" />
@@ -425,18 +443,13 @@ export function MomentsSection({
       className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 gs-reveal"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-[760px]">
-          <div className="eyebrow-star">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>THE JOURNEY BEHIND THE CODE</span>
-          </div>
-          <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-            Character, Clarity &amp; Drive
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--ink-2)]">
-            Glimpses of Krushnarajsinh — ambition, quiet resilience, and
-            boundless horizons.
-          </p>
+        <div className="max-w-[820px]">
+          <ChapterHeader
+            index="05"
+            kicker="THE JOURNEY BEHIND THE CODE"
+            lines={["Character, Clarity", { text: "& Drive.", accent: true }]}
+            lead="Glimpses of Krushnarajsinh — ambition, quiet resilience, and boundless horizons."
+          />
         </div>
 
         {/* 3D Curved Photo Reel */}
@@ -478,21 +491,23 @@ export function MomentsSection({
         </div>
 
         {/* 3-Card Portrait Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {PORTRAIT_MOMENTS.map((m) => (
+            <StaggerItem key={m.title} className="h-full">
             <motion.div
-              key={m.title}
               whileHover={{ y: -5 }}
               onClick={() => onOpenLightbox(m.src, `${m.title} — ${m.desc}`)}
               data-cursor="VIEW"
               className="glass-tile group relative h-[380px] rounded-3xl overflow-hidden cursor-pointer"
             >
-              <img
-                src={m.src}
-                alt={m.alt}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
-              />
+              <ImageReveal className="h-full w-full">
+                <img
+                  src={m.src}
+                  alt={m.alt}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </ImageReveal>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent p-6 flex flex-col justify-end">
                 <span className="inline-block self-start rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-2.5 py-1 font-mono-code text-[10px] font-semibold tracking-wider text-white">
                   {m.badge}
@@ -503,8 +518,9 @@ export function MomentsSection({
                 <p className="mt-1 text-xs text-white/80">{m.desc}</p>
               </div>
             </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
@@ -518,28 +534,25 @@ export function HonorsSection() {
       className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 gs-reveal"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-[760px]">
-          <div className="eyebrow-star">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>ORATORY &amp; COMPETITIVE EXCELLENCE</span>
-          </div>
-          <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-            The Voice Is The Bridge
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--ink-2)]">
-            Distinctions earned in national and international competitive arenas.
-          </p>
+        <div className="max-w-[820px]">
+          <ChapterHeader
+            index="06"
+            kicker="ORATORY & COMPETITIVE EXCELLENCE"
+            lines={["The Voice Is", { text: "The Bridge.", accent: true }]}
+            lead="Distinctions earned in national and international competitive arenas."
+          />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <StaggerGroup className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {HONORS.map((h, i) => {
             const Icon = icons[i % icons.length];
             return (
+              <StaggerItem key={h.title} className="h-full">
               <motion.div
-                key={h.title}
                 whileHover={{ y: -4 }}
-                className="glass-tile rounded-3xl p-6 flex flex-col justify-between"
+                className="h-full"
               >
+                <TiltSurface className="glass-tile h-full rounded-3xl p-6 flex flex-col justify-between" max={5}>
                 <div>
                   <div className="h-11 w-11 rounded-2xl bg-[var(--brand-soft)] border border-[var(--brand)]/30 flex items-center justify-center text-[var(--brand)]">
                     <Icon className="w-5 h-5" />
@@ -554,10 +567,12 @@ export function HonorsSection() {
                     {h.desc}
                   </p>
                 </div>
+                </TiltSurface>
               </motion.div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
@@ -570,23 +585,22 @@ export function PrinciplesSection() {
       className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 gs-reveal"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-[760px]">
-          <div className="eyebrow-star">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>ARCHITECTURAL PHILOSOPHY</span>
-          </div>
-          <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-            Engineering Without Compromise
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--ink-2)]">
-            Three non-negotiable standards upheld across every codebase and
-            platform.
-          </p>
+        <div className="max-w-[820px]">
+          <ChapterHeader
+            index="07"
+            kicker="ARCHITECTURAL PHILOSOPHY"
+            lines={["Engineering Without", { text: "Compromise.", accent: true }]}
+            lead="Three non-negotiable standards upheld across every codebase and platform."
+          />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <StaggerGroup className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
           {PRINCIPLES.map((p) => (
-            <div key={p.num} className="glass-tile rounded-3xl p-7">
+            <StaggerItem key={p.num} className="h-full">
+            <TiltSurface
+              className="glass-tile h-full rounded-3xl p-7"
+              max={6}
+            >
               <div className="font-mono-code text-2xl font-bold text-[var(--brand)]">
                 {p.num}
               </div>
@@ -596,9 +610,10 @@ export function PrinciplesSection() {
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-2)]">
                 {p.desc}
               </p>
-            </div>
+            </TiltSurface>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
@@ -613,15 +628,13 @@ export function FaqSection() {
       className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 gs-reveal"
     >
       <div className="mx-auto max-w-[920px]">
-        <div className="text-center max-w-[680px] mx-auto">
-          <div className="eyebrow-star mx-auto">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>QUESTIONS BEFORE COLLABORATING</span>
-          </div>
-          <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-            Answers to Common Inquiries
-          </h2>
-        </div>
+        <ChapterHeader
+          align="center"
+          size="md"
+          index="08"
+          kicker="QUESTIONS BEFORE COLLABORATING"
+          lines={["Answers to", "Common Inquiries"]}
+        />
 
         <div className="mt-10 space-y-3">
           {FAQS.map((item, idx) => {
@@ -687,20 +700,13 @@ export function ContactFinale({
     >
       <div className="mx-auto max-w-[1100px]">
         <div className="glass-tile rounded-[36px] p-8 sm:p-16 text-center">
-          <div className="eyebrow-star mx-auto">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>DIRECT LINE OF COMMUNICATION</span>
-          </div>
-
-          <h2 className="mt-6 font-serif-display text-3xl sm:text-6xl font-black text-[var(--ink)] max-w-[820px] mx-auto leading-[1.08]">
-            Let&apos;s build something{" "}
-            <em className="glint font-semibold">exceptional.</em>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-[var(--ink-2)] max-w-[640px] mx-auto">
-            Whether it&apos;s an ambitious AI architecture, a production web
-            platform, or a collaborative venture with Younglancers, reach out
-            directly.
-          </p>
+          <ChapterHeader
+            align="center"
+            index="09"
+            kicker="DIRECT LINE OF COMMUNICATION"
+            lines={["Let's build", { text: "something exceptional.", accent: true }]}
+            lead="Whether it's an ambitious AI architecture, a production web platform, or a collaborative venture with Younglancers, reach out directly."
+          />
 
           <div className="mt-8 flex justify-center">
             <button
@@ -771,7 +777,12 @@ export function SiteFooter({ onScrollTo }: { onScrollTo: (id: string) => void })
   return (
     <footer className="relative z-10 border-t border-[var(--line)] bg-[var(--surface)]/50 backdrop-blur-md py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-[1200px]">
-        <div className="flex flex-wrap items-center justify-between gap-6">
+        <ScrollWordmark
+          word="KRUSHNARAJ"
+          sub="ARCHITECT OF SYSTEMS · SORATH · 2026"
+        />
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--line)] pt-7">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"

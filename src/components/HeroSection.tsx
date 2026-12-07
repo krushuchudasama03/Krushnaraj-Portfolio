@@ -1,11 +1,12 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Copy, Pause, Play, ArrowUpRight, Sparkles } from "lucide-react";
 import { LiquidButton, MetalButton } from "@/components/ui/liquid-glass-button";
 import { BlurText } from "./ui/BlurText";
 import { SpotlightTile } from "./ui/SpotlightTile";
 import { useAnthemAudio } from "../contexts/AudioContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { Magnetic, usePointerSpotlight } from "./MotionKit";
 
 interface HeroSectionProps {
   onScrollTo: (id: string) => void;
@@ -24,6 +25,16 @@ export function HeroSection({
   const { reducedMotion } = useTheme();
   const [activeTab, setActiveTab] = useState<TerminalTab>("systems");
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -72]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.12]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
+  const { background: spotlightBg, onPointerMove } = usePointerSpotlight(15);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
@@ -39,10 +50,25 @@ export function HeroSection({
 
   return (
     <section
+      ref={sectionRef}
       id="top"
+      onMouseMove={onPointerMove}
       className="relative z-10 pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6"
     >
-      <div className="mx-auto max-w-[1140px]">
+      <motion.div
+        aria-hidden="true"
+        style={{ background: spotlightBg }}
+        className="pointer-events-none absolute inset-0 z-0"
+      />
+      <motion.div
+        style={{
+          y: reducedMotion ? 0 : contentY,
+          opacity: reducedMotion ? 1 : contentOpacity,
+          scale: reducedMotion ? 1 : contentScale,
+          transformOrigin: "top center",
+        }}
+        className="relative z-10 mx-auto max-w-[1140px]"
+      >
         {/* Monumental Editorial Centerpiece */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
@@ -81,43 +107,49 @@ export function HeroSection({
 
           {/* Hero Actions */}
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <LiquidButton
-              size="xl"
-              onClick={() => onScrollTo("conveyor-section")}
-              className="rounded-full text-[var(--ink)] font-semibold"
-              data-cursor="3D"
-            >
-              <span>Launch 3D Conveyor</span>
-              <ArrowDown className="w-4 h-4" />
-            </LiquidButton>
+            <Magnetic strength={9}>
+              <LiquidButton
+                size="xl"
+                onClick={() => onScrollTo("conveyor-section")}
+                className="rounded-full text-[var(--ink)] font-semibold"
+                data-cursor="3D"
+              >
+                <span>Launch 3D Conveyor</span>
+                <ArrowDown className="w-4 h-4" />
+              </LiquidButton>
+            </Magnetic>
 
-            <MetalButton
-              variant="gold"
-              onClick={togglePlay}
-              className="h-12 px-6 rounded-full"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="w-4 h-4" />
-                  <span>Pause Anthem</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-4 h-4" />
-                  <span>Listen to Anthem</span>
-                </>
-              )}
-            </MetalButton>
+            <Magnetic strength={7}>
+              <MetalButton
+                variant="gold"
+                onClick={togglePlay}
+                className="h-12 px-6 rounded-full"
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-4 h-4" />
+                    <span>Pause Anthem</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4" />
+                    <span>Listen to Anthem</span>
+                  </>
+                )}
+              </MetalButton>
+            </Magnetic>
 
-            <MetalButton
-              variant="default"
-              onClick={onCopyEmail}
-              title="Copy krushuchudasama03@gmail.com"
-              className="h-12 px-6 rounded-full"
-            >
-              <Copy className="w-4 h-4" />
-              <span>Copy Email</span>
-            </MetalButton>
+            <Magnetic strength={7}>
+              <MetalButton
+                variant="default"
+                onClick={onCopyEmail}
+                title="Copy krushuchudasama03@gmail.com"
+                className="h-12 px-6 rounded-full"
+              >
+                <Copy className="w-4 h-4" />
+                <span>Copy Email</span>
+              </MetalButton>
+            </Magnetic>
           </div>
         </motion.div>
 
@@ -344,7 +376,7 @@ export function HeroSection({
           </div>
           </SpotlightTile>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

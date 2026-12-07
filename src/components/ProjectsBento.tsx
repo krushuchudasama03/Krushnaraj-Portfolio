@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Play, Sparkles } from "lucide-react";
 import { PROJECTS, ProjectItem } from "../data/portfolioData";
 import { SpotlightTile } from "./ui/SpotlightTile";
+import { ChapterHeader } from "./MotionKit";
 
 type FilterType = "all" | "ai" | "web" | "cyber" | "deck";
 
@@ -36,18 +37,13 @@ export function ProjectsBento({ onOpenDemo }: ProjectsBentoProps) {
   return (
     <section id="projects" className="relative z-10 py-20 sm:py-28 px-4 sm:px-6">
       <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-[760px]">
-          <div className="eyebrow-star">
-            <Sparkles className="w-3 h-3 text-[var(--brand)]" />
-            <span>ENGINEERED &amp; DEPLOYED</span>
-          </div>
-          <h2 className="mt-4 font-serif-display text-3xl sm:text-5xl font-extrabold text-[var(--ink)]">
-            Shipped Products &amp; Platforms
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[var(--ink-2)]">
-            Deterministic architecture, enterprise AI pipelines, and
-            zero-compromise cyber defense.
-          </p>
+        <div className="max-w-[820px]">
+          <ChapterHeader
+            index="03"
+            kicker="ENGINEERED & DEPLOYED"
+            lines={["Shipped Products", { text: "& Platforms.", accent: true }]}
+            lead="Deterministic architecture, enterprise AI pipelines, and zero-compromise cyber defense."
+          />
         </div>
 
         {/* Filter Tabs */}

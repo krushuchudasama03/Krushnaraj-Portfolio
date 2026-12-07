@@ -11,6 +11,13 @@ import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { SushiConveyor3D } from "./components/SushiConveyor3D";
 import { ProjectsBento } from "./components/ProjectsBento";
+import { IntroSequence } from "./components/IntroSequence";
+import {
+  ScrollPanChapter,
+  ScrollProgressRail,
+  ScrollStatement,
+  ScrollVelocityMarquee,
+} from "./components/ScrollFX";
 import {
   AnthemPlayerSection,
   ContactFinale,
@@ -44,6 +51,24 @@ function PortfolioShell() {
     damping: 30,
     restDelta: 0.001,
   });
+
+  const [introDone, setIntroDone] = useState(() => {
+    try {
+      if (new URLSearchParams(window.location.search).has("intro")) return false;
+      return sessionStorage.getItem("krushnaraj-intro-seen") === "true";
+    } catch {
+      return true;
+    }
+  });
+
+  const handleIntroDone = useCallback(() => {
+    try {
+      sessionStorage.setItem("krushnaraj-intro-seen", "true");
+    } catch {
+      // ignore
+    }
+    setIntroDone(true);
+  }, []);
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [demoModal, setDemoModal] = useState<{ url: string; title: string } | null>(
@@ -87,9 +112,9 @@ function PortfolioShell() {
     [reducedMotion]
   );
 
-  // Initialize Lenis + GSAP ScrollTrigger
+  // Initialize Lenis + GSAP ScrollTrigger (after the intro releases the page)
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !introDone) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -133,7 +158,7 @@ function PortfolioShell() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, introDone]);
 
   // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
@@ -166,6 +191,9 @@ function PortfolioShell() {
         {/* Floating Glass Navbar */}
         <Navbar onOpenCmd={() => setCmdOpen(true)} onScrollTo={handleScrollTo} />
 
+        {/* Fixed section progress rail */}
+        <ScrollProgressRail />
+
         {/* Main Content */}
         <main className="relative z-10">
           <HeroSection
@@ -173,6 +201,12 @@ function PortfolioShell() {
             onCopyEmail={handleCopyEmail}
             onOpenDemo={(url, title) => setDemoModal({ url, title })}
           />
+
+          <ScrollStatement />
+
+          <ScrollVelocityMarquee />
+
+          <ScrollPanChapter />
 
           <YounglancersSection />
 
@@ -230,6 +264,8 @@ function PortfolioShell() {
         <CustomCursor />
 
         <ToastBanner message={toast} />
+
+        {!introDone && <IntroSequence onDone={handleIntroDone} />}
       </div>
     </MotionConfig>
   );
